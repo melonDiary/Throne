@@ -61,6 +61,7 @@ namespace Configs {
         type = other.type;
         uiVisibleAttributes = other.uiVisibleAttributes;
         uiAttributeTabsSeeded = other.uiAttributeTabsSeeded;
+        enabled = other.enabled;
     }
 
     QJsonObject RouteRule::get_rule_json(bool forView, const QString& outboundTag) {

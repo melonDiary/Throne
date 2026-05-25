@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QMainWindow>
+#include <QHash>
 #include <include/global/HTTPRequestHelper.hpp>
 #ifndef Q_MOC_RUN
 #include <core/server/gen/libcore.pb.h>
@@ -42,6 +43,11 @@
 namespace Configs_sys {
     class CoreProcess;
 }
+
+class SideBar;
+class TopBar;
+class QStackedWidget;
+class ActivityPage;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -91,6 +97,11 @@ public:
 
     void UpdateConnectionListWithRecreate(const QList<Stats::ConnectionMetadata>& connections);
 
+    // Build per-process cumulative totals from the current snapshot, derive
+    // per-second deltas against m_prevProcBytes, sort descending, emit
+    // connections_summary with the top N. Updates m_prevProcBytes in place.
+    void emitConnectionsSummary(const QList<Stats::ConnectionMetadata>& snapshot);
+
     void UpdateDataView(bool force = false);
 
     void setDownloadReport(const DownloadProgressReport& report, bool show);
@@ -98,6 +109,17 @@ public:
 signals:
 
     void profile_selected(int id);
+
+    // Activity dashboard signals (Phase 3 wiring).
+    void traffic_tick(int proxyDl, int proxyUp, int directDl, int directUp);
+    void connections_count_changed(int total);
+    // Top-N processes sorted by current B/s (download+upload). Emitted once per
+    // connection-list snapshot (about 1Hz). The list is already truncated to
+    // a small N (5) so receivers can blindly render it as menu items.
+    void connections_summary(const QList<QPair<QString, qint64>>& topByProc);
+    void running_profile_changed(const QString& name);
+    void outbound_mode_changed(const QString& mode);
+    void external_ip_changed(const QString& ip, const QString& country);
 
 public slots:
 
@@ -203,6 +225,10 @@ private:
     QMutex mu_download_update;
     //
     QMutex connectionListMu;
+    // Previous-tick per-process cumulative bytes (upload+download), keyed by
+    // process name. Used by UpdateConnectionList* to derive per-process B/s
+    // for the tray Top-N section. UI-thread only.
+    QHash<QString, qint64> m_prevProcBytes;
     //
     int toolTipID;
     //
@@ -283,6 +309,16 @@ private:
     // Debounced refresh_proxy_list trigger for font/theme/resize events.
     QTimer *m_proxyListRefreshDebounce = nullptr;
     void scheduleProxyListRefresh();
+
+    // Phase 1 shell: programmatically wraps the legacy splitter content into a
+    // QStackedWidget with a new sidebar+topbar. Called once at the end of the
+    // constructor after all ui->* references have been wired.
+    void setupShell();
+
+    SideBar *m_sideBar = nullptr;
+    TopBar *m_topBar = nullptr;
+    QStackedWidget *m_pageStack = nullptr;
+    ActivityPage *m_activityPage = nullptr;
 
     //
 

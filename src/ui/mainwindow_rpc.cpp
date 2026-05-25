@@ -766,6 +766,8 @@ void MainWindow::profile_start(int _id) {
         running = ent;
         set_system_proxy(false);
 
+        emit running_profile_changed(running ? running->name : QString());
+
         runOnUiThread([=, this] {
             refresh_status();
             refresh_proxy_list({ent->id});
@@ -895,6 +897,8 @@ void MainWindow::profile_stop(bool crash, bool block, bool manual) {
 
         if (manual) Configs::dataManager->settingsRepo->UpdateStartedId(-1919);
         running = nullptr;
+
+        emit running_profile_changed(QString());
 
         runOnUiThread([=, this, &restartMsgboxTimer, &restartMsgbox] {
             restartMsgboxTimer->cancel();

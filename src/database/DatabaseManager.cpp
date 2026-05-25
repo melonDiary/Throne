@@ -1,6 +1,8 @@
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
+#include "include/database/PolicyGroupsRepo.h"
+#include "include/database/ImportedRulesRepo.h"
 
 #include "include/global/Configs.hpp"
 
@@ -45,5 +47,7 @@ namespace Configs {
         groupsRepo = std::make_unique<GroupsRepo>(db);
         routesRepo = std::make_unique<RoutesRepo>(db);
         settingsRepo = std::make_unique<SettingsRepo>(db);
+        policyGroupsRepo = std::make_unique<PolicyGroupsRepo>(db);
+        importedRulesRepo = std::make_unique<ImportedRulesRepo>(db);
     }
 }

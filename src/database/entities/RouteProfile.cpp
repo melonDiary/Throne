@@ -173,6 +173,7 @@ namespace Configs {
         };
         for (const auto &item: Rules) {
             if (item->type != custom && item->isEmpty()) continue;
+            if (!forView && !item->enabled) continue;
             auto outboundTag = QString();
             if (outboundMap.contains(item->outboundID)) outboundTag = outboundMap[item->outboundID];
             auto rule_json = item->get_rule_json(forView, outboundTag);

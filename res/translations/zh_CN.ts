@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.0" language="zh_CN">
+<TS version="2.1" language="zh_CN">
 <context>
-    <name>QObject</name>
+    <name></name>
     <message>
-        <source>Request with proxy but no profile started.</source>
-        <translation>用代理请求，但未启动代理配置档。</translation>
-    </message>
-    <message>
-        <source>Could not open file.</source>
-        <translation>无法打开文件。</translation>
+        <source>Select</source>
+        <translation>选择</translation>
     </message>
     <message>
         <source>Proxy: %1
@@ -25,7 +21,7 @@ Direct: %2</source>
         <source>Create new subscription group</source>
         <translation>创建新的订阅分组</translation>
     </message>
-	<message>
+    <message>
         <source>Import HTTP proxy profile</source>
         <translation>导入 HTTP 代理配置档</translation>
     </message>
@@ -94,68 +90,75 @@ Deleted %3 Profiles:
         <translation>正在重新启动核心...</translation>
     </message>
     <message>
-        <source>Download Profiles</source>
-        <translation>下载配置档</translation>
+        <source>Request with proxy but no profile started.</source>
+        <translation>用代理请求，但未启动代理配置档。</translation>
     </message>
     <message>
-        <source>Requesting profile error: %1</source>
-        <translation>请求配置档时出错: %1</translation>
+        <source>Could not open file.</source>
+        <translation>无法打开文件。</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityPage</name>
+    <message>
+        <source>Latency</source>
+        <translation>延迟</translation>
     </message>
     <message>
-        <source>Update</source>
-        <translation>更新</translation>
+        <source>Upload</source>
+        <translation>上传</translation>
     </message>
     <message>
-        <source>Not official support platform</source>
-        <translation>非官方支持平台</translation>
+        <source>Download</source>
+        <translation>下载</translation>
     </message>
     <message>
-        <source>Requesting update error: %1</source>
-        <translation>请求更新时出错：%1</translation>
+        <source>Connections</source>
+        <translation>连接</translation>
     </message>
     <message>
-        <source>No update</source>
-        <translation>无更新</translation>
+        <source>Total Traffic</source>
+        <translation>总流量</translation>
     </message>
     <message>
-        <source>Update found: %1
-Release note:
-%2</source>
-        <translation>发现更新: %1
-更新日志:
-%2</translation>
+        <source>Traffic</source>
+        <translation>流量</translation>
     </message>
     <message>
-        <source>Open in browser</source>
-        <translation>在浏览器打开</translation>
+        <source>—</source>
+        <translation>—</translation>
     </message>
     <message>
-        <source>Close</source>
-        <translation>关闭</translation>
+        <source>Not measured</source>
+        <translation>未测量</translation>
     </message>
     <message>
-        <source>Update is ready, restart to install?</source>
-        <translation>更新已准备好，重启进行安装吗？</translation>
+        <source>0 B/s</source>
+        <translation>0 B/s</translation>
     </message>
     <message>
-        <source>Select</source>
-        <translation>选择</translation>
+        <source>Active</source>
+        <translation>活动</translation>
     </message>
     <message>
-        <source>Used: %1 Remain: %2 Expire: %3</source>
-        <translation>已用 %1 剩余 %2 过期 %3</translation>
+        <source>0 B</source>
+        <translation>0 B</translation>
     </message>
     <message>
-        <source>Chain Proxy</source>
-        <translation>链式代理</translation>
+        <source>Session</source>
+        <translation>本次会话</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>默认</translation>
+        <source>/s</source>
+        <translation>/s</translation>
     </message>
     <message>
-        <source>Local DNS and Tun mode do not work together, please set an IP to be used as the Local DNS server in the Routing Settings -&gt; Local override</source>
-        <translation>本地 NDS 和 Tun 模式不能同时使用，请在「路由设置 → 本地覆盖」中设置一个 IP 用作本地 DNS 服务器</translation>
+        <source>Proxy %1/s  Direct %2/s</source>
+        <translation>代理 %1/s  直连 %2/s</translation>
+    </message>
+    <message>
+        <source>%1 ↑  %2 ↓</source>
+        <translation>%1 ↑  %2 ↓</translation>
     </message>
 </context>
 <context>
@@ -221,10 +224,6 @@ Release note:
         <translation>自定义入站</translation>
     </message>
     <message>
-        <source>Concurrent</source>
-        <translation>并发</translation>
-    </message>
-    <message>
         <source>Security</source>
         <translation>安全</translation>
     </message>
@@ -269,6 +268,14 @@ Release note:
         <translation>多路复用(Mux)</translation>
     </message>
     <message>
+        <source>Disable Mixed Inbound</source>
+        <translation>禁用混合入站</translation>
+    </message>
+    <message>
+        <source>Restart Proxy On System Proxy Disable</source>
+        <translation>系统代理禁用时重启代理</translation>
+    </message>
+    <message>
         <source>Latency Test URL</source>
         <translation>延迟测试 URL</translation>
     </message>
@@ -311,10 +318,6 @@ Release note:
     <message>
         <source>Enable Include Rules</source>
         <translation>启用「包含」规则</translation>
-    </message>
-    <message>
-        <source>Enable Exclude Rulesg</source>
-        <translation>启用「排除」规则</translation>
     </message>
     <message>
         <source>Exclude Keywords</source>
@@ -375,6 +378,10 @@ Release note:
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A DNS server for local use will be deployed on this port&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用于本地使用的 DNS 服务器将部署在这个端口上&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable Exclude Rules</source>
+        <translation>启用排除规则</translation>
     </message>
     <message>
         <source>NTP Settings</source>
@@ -475,10 +482,6 @@ Release note:
         <translation>Xray 核心</translation>
     </message>
     <message>
-        <source>Loglevel</source>
-        <translation>日志级别</translation>
-    </message>
-    <message>
         <source>Mux Concurrency</source>
         <translation>多路复用并发</translation>
     </message>
@@ -493,6 +496,50 @@ Release note:
     <message>
         <source>Xray VLESS Preference</source>
         <translation>Xray VLESS 首选项</translation>
+    </message>
+    <message>
+        <source>Backup and Restore</source>
+        <translation>备份和恢复</translation>
+    </message>
+    <message>
+        <source>Create Backup</source>
+        <translation>创建备份</translation>
+    </message>
+    <message>
+        <source>Create a portable backup file. Choose which parts to include:</source>
+        <translation>创建便携备份文件。选择要包含的部分：</translation>
+    </message>
+    <message>
+        <source>Profiles (groups and proxies)</source>
+        <translation>配置档（分组和代理）</translation>
+    </message>
+    <message>
+        <source>Routing profiles</source>
+        <translation>路由配置档</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>Custom icons</source>
+        <translation>自定义图标</translation>
+    </message>
+    <message>
+        <source>Create Backup...</source>
+        <translation>创建备份...</translation>
+    </message>
+    <message>
+        <source>Restore Backup</source>
+        <translation>恢复备份</translation>
+    </message>
+    <message>
+        <source>Restore from a backup file. You can choose which parts to restore; each selected part replaces the current data. The application restarts after restore.</source>
+        <translation>从备份文件恢复。可选择要恢复的部分；选中的部分将替换当前数据。恢复后程序将重启。</translation>
+    </message>
+    <message>
+        <source>Restore from Backup...</source>
+        <translation>从备份恢复...</translation>
     </message>
     <message>
         <source>Disable Privilege request</source>
@@ -547,10 +594,6 @@ Release note:
         <translation>忽略 TLS 错误</translation>
     </message>
     <message>
-        <source>Test Settings</source>
-        <translation>测试设置</translation>
-    </message>
-    <message>
         <source>Timeout</source>
         <translation>超时</translation>
     </message>
@@ -585,6 +628,110 @@ Release note:
     <message>
         <source>Image Files (*.png)</source>
         <translation>图像文件 (*.png)</translation>
+    </message>
+    <message>
+        <source>Select at least one part to include in the backup.</source>
+        <translation>至少选择一个部分以包含到备份中。</translation>
+    </message>
+    <message>
+        <source>Throne Backup (*.thrbackup)</source>
+        <translation>Throne 备份 (*.thrbackup)</translation>
+    </message>
+    <message>
+        <source>Backup Failed</source>
+        <translation>备份失败</translation>
+    </message>
+    <message>
+        <source>Failed to create database snapshot: %1</source>
+        <translation>创建数据库快照失败：%1</translation>
+    </message>
+    <message>
+        <source>Failed to read database snapshot.</source>
+        <translation>读取数据库快照失败。</translation>
+    </message>
+    <message>
+        <source>Cannot write to: %1</source>
+        <translation>无法写入：%1</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>配置档</translation>
+    </message>
+    <message>
+        <source>Backup Created</source>
+        <translation>备份已创建</translation>
+    </message>
+    <message>
+        <source>Backup created successfully:
+%1
+
+Included: %2</source>
+        <translation>备份创建成功：
+%1
+
+已包含：%2</translation>
+    </message>
+    <message>
+        <source>Restore Failed</source>
+        <translation>恢复失败</translation>
+    </message>
+    <message>
+        <source>Cannot open backup file: %1</source>
+        <translation>无法打开备份文件：%1</translation>
+    </message>
+    <message>
+        <source>Not a valid Throne backup file.</source>
+        <translation>不是有效的 Throne 备份文件。</translation>
+    </message>
+    <message>
+        <source>Unsupported backup format version: %1.
+This backup may have been created with a newer version of the application.</source>
+        <translation>不支持的备份格式版本：%1。
+该备份可能由更新版本的程序创建。</translation>
+    </message>
+    <message>
+        <source>This backup file does not contain any restorable data.</source>
+        <translation>该备份文件不包含可恢复的数据。</translation>
+    </message>
+    <message>
+        <source>Backup created on %1.
+Select which parts to restore:</source>
+        <translation>备份创建于 %1。
+选择要恢复的部分：</translation>
+    </message>
+    <message>
+        <source>unknown date</source>
+        <translation>未知日期</translation>
+    </message>
+    <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+Throne will restart to complete the restore.</source>
+        <translation>选中的部分将替换当前数据，此操作无法撤销。
+恢复完成后 Throne 将重启。</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>Select at least one part to restore.</source>
+        <translation>至少选择一个要恢复的部分。</translation>
+    </message>
+    <message>
+        <source>Failed to create temporary file for restore.</source>
+        <translation>无法为恢复创建临时文件。</translation>
+    </message>
+    <message>
+        <source>Failed to restore database: %1</source>
+        <translation>恢复数据库失败：%1</translation>
+    </message>
+    <message>
+        <source>Restore Complete</source>
+        <translation>恢复完成</translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. Throne will now restart for the changes to take effect.</source>
+        <translation>备份恢复成功。Throne 将重启以使更改生效。</translation>
     </message>
 </context>
 <context>
@@ -749,6 +896,14 @@ Release note:
         <translation>报头</translation>
     </message>
     <message>
+        <source>EarlyData Length</source>
+        <translation>EarlyData 长度</translation>
+    </message>
+    <message>
+        <source>Multi Mode</source>
+        <translation>多重模式</translation>
+    </message>
+    <message>
         <source>Max Concurrency</source>
         <translation>最大并发</translation>
     </message>
@@ -771,6 +926,26 @@ Release note:
     <message>
         <source>X Padding Bytes</source>
         <translation>X 填充字节数</translation>
+    </message>
+    <message>
+        <source>XPadding Obfs Mode</source>
+        <translation>XPadding 混淆模式</translation>
+    </message>
+    <message>
+        <source>XPadding Key</source>
+        <translation>XPadding 密钥</translation>
+    </message>
+    <message>
+        <source>XPadding Header</source>
+        <translation>XPadding 头部</translation>
+    </message>
+    <message>
+        <source>XPadding Placement</source>
+        <translation>XPadding 放置位置</translation>
+    </message>
+    <message>
+        <source>XPadding Method</source>
+        <translation>XPadding 方法</translation>
     </message>
     <message>
         <source>Min Post Interval</source>
@@ -831,6 +1006,14 @@ Release note:
     <message>
         <source>Certificate</source>
         <translation>证书</translation>
+    </message>
+    <message>
+        <source>Custom (Xray outbound)</source>
+        <translation>自定义（Xray 出站）</translation>
+    </message>
+    <message>
+        <source>Custom (Xray config)</source>
+        <translation>自定义（Xray 配置）</translation>
     </message>
     <message>
         <source>Not set</source>
@@ -1021,19 +1204,15 @@ Release note:
         <source>Sniffing Mode</source>
         <translation>嗅探模式(流量探测)</translation>
     </message>
-	<message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If not empty, resolves domains in requests according to the strategy&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果非空，根据策略解析请求中的域&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-	<message>
+    <message>
         <source>Resolve Domain Strategy</source>
         <translation>解析域策略</translation>
     </message>
-	<message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Used as default strategy when resolving outbound/dns server Domain addresses&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;当解析出站/DNS 服务器域地址时，作为默认策略使用&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
-	<message>
+    <message>
         <source>Default Domain Strategy</source>
         <translation>默认域策略</translation>
     </message>
@@ -1098,6 +1277,42 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
         <translation>路由配置档</translation>
     </message>
     <message>
+        <source>Warp</source>
+        <translation>Warp</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables the following config to be used as egress, useful for bypassing services restrciting non-warp VPNs&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用以下配置作为出口(egress)使用，对于绕过限制非 warp VPNs 的服务很有用&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable Warp</source>
+        <translation>启用 Warp</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>端点</translation>
+    </message>
+    <message>
+        <source>Private Key</source>
+        <translation>私钥</translation>
+    </message>
+    <message>
+        <source>Public Key</source>
+        <translation>公钥</translation>
+    </message>
+    <message>
+        <source>Interface Addresses</source>
+        <translation>接口地址</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gets a new config from cloudflare API&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;从 cloudflare API 获取一个新配置&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Generate Warp Config</source>
+        <translation>生成 Warp 配置</translation>
+    </message>
+    <message>
         <source>Default DNS server</source>
         <translation>默认 DNS 服务器</translation>
     </message>
@@ -1122,14 +1337,6 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
         <translation>删除</translation>
     </message>
     <message>
-        <source>Outbound Domain Strategy</source>
-        <translation>出站域名策略</translation>
-    </message>
-    <message>
-        <source>Inbound Domain Strategy</source>
-        <translation>入站域名策略</translation>
-    </message>
-    <message>
         <source>Remote Rule-set Mirror</source>
         <translation>远程规则集镜像</translation>
     </message>
@@ -1137,11 +1344,11 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
         <source>Enable FakeIP</source>
         <translation>启用 FakeIP</translation>
     </message>
-	<message>
+    <message>
         <source>Enable DNS Routing</source>
         <translation>启用 DNS 路由</translation>
     </message>
-	<message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, domains destined for direct outbound will also be resolved using direct dns&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用时，目标为直接出站的域也将使用直接 DNS 进行解析&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -1176,10 +1383,6 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
     <message>
         <source>Rules</source>
         <translation>规则</translation>
-    </message>
-	<message>
-        <source>Rule Settings</source>
-        <translation>规则设置</translation>
     </message>
     <message>
         <source>IPv4 Response</source>
@@ -1236,10 +1439,6 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
     <message>
         <source>Allow Lan to Connect</source>
         <translation>允许局域网连接</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolve domains to IP before connect, also affects the server address as well&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;连接前解析地址为 IP，也会影响服务器地址&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;examples:&lt;br/&gt;tls://8.8.8.8&lt;br/&gt;https://domain/path&lt;/p&gt;&lt;p&gt;tcp://8.8.8.8:1234&lt;/p&gt;&lt;p&gt;dhcp://auto&lt;/p&gt;&lt;p&gt;h3://domain/path&lt;/p&gt;&lt;p&gt;quic://domain:4632&lt;/p&gt;&lt;p&gt;etc&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -1366,6 +1565,18 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>连接超时</translation>
     </message>
     <message>
+        <source>Bind Interface</source>
+        <translation>绑定网卡</translation>
+    </message>
+    <message>
+        <source>IPv4 Bind Address</source>
+        <translation>IPv4 绑定地址</translation>
+    </message>
+    <message>
+        <source>IPv6 Bind Address</source>
+        <translation>IPv6 绑定地址</translation>
+    </message>
+    <message>
         <source>TCP Fast Open</source>
         <translation>TCP Fast Open</translation>
     </message>
@@ -1422,6 +1633,14 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>TLS 最高版本</translation>
     </message>
     <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h4 style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a name=&quot;query_server_name&quot;/&gt;&lt;span style=&quot; font-size:medium; font-weight:700;&quot;&gt;q&lt;/span&gt;&lt;span style=&quot; font-size:medium; font-weight:700;&quot;&gt;uery_server_name in sing-box&lt;/span&gt;&lt;/h4&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h4 style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a name=&quot;query_server_name&quot;/&gt;&lt;span style=&quot; font-size:medium; font-weight:700;&quot;&gt;sing-box 中的 query_server_name&lt;/span&gt;&lt;/h4&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>ECH Server Name</source>
+        <translation>ECH 服务器名</translation>
+    </message>
+    <message>
         <source>Certificate sha256</source>
         <translation>证书 sha256</translation>
     </message>
@@ -1459,6 +1678,14 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <source>Name cannot be empty.</source>
         <translation>名称不能为空。</translation>
     </message>
+    <message>
+        <source>Profiles that use an extra core can only be the final hop in the chain. Move it to the top of the list.</source>
+        <translation>使用额外核心的配置档只能作为链路的最后一跳。请将其移到列表顶部。</translation>
+    </message>
+    <message>
+        <source>Only one extra-core profile is allowed in a chain.</source>
+        <translation>链路中只允许一个额外核心配置档。</translation>
+    </message>
 </context>
 <context>
     <name>EditCustom</name>
@@ -1475,12 +1702,31 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>出站 JSON，详细请阅读文档。</translation>
     </message>
     <message>
+        <source>Xray outbound JSON, please read the Xray documentation.</source>
+        <translation>Xray 出站 JSON，请参阅 Xray 文档。</translation>
+    </message>
+    <message>
+        <source>Xray full config (Throne adds a socks inbound and uses sing-box for tun/routing).</source>
+        <translation>Xray 完整配置（Throne 添加 socks 入站并使用 sing-box 进行 tun/路由）。</translation>
+    </message>
+    <message>
         <source>Please fill the complete config.</source>
         <translation>请填写完整的配置。</translation>
     </message>
     <message>
         <source>Name cannot be empty.</source>
         <translation>名称不能为空。</translation>
+    </message>
+</context>
+<context>
+    <name>EditDirect</name>
+    <message>
+        <source>Form</source>
+        <translation>表单</translation>
+    </message>
+    <message>
+        <source>Use the Advanced section to specify bind options</source>
+        <translation>在高级部分设置绑定选项</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1855,64 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
 </context>
 <context>
+    <name>EditJuicity</name>
+    <message>
+        <source>Form</source>
+        <translation>表单</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>UUID</source>
+        <translation>UUID</translation>
+    </message>
+</context>
+<context>
+    <name>EditNaive</name>
+    <message>
+        <source>Form</source>
+        <translation>表单</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>UDP over TCP</source>
+        <translation>UDP over TCP</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>bbr</source>
+        <translation>bbr</translation>
+    </message>
+    <message>
+        <source>bbr2</source>
+        <translation>bbr2</translation>
+    </message>
+    <message>
+        <source>cubic</source>
+        <translation>cubic</translation>
+    </message>
+    <message>
+        <source>reno</source>
+        <translation>reno</translation>
+    </message>
+    <message>
+        <source>Congestion Control</source>
+        <translation>拥塞控制</translation>
+    </message>
+    <message>
+        <source>QUIC</source>
+        <translation>QUIC</translation>
+    </message>
+</context>
+<context>
     <name>EditSSH</name>
     <message>
         <source>EditSSH</source>
@@ -1672,6 +1976,33 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Plugin</source>
         <translation>插件</translation>
+    </message>
+</context>
+<context>
+    <name>EditShadowTLS</name>
+    <message>
+        <source>Form</source>
+        <translation>表单</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>版本</translation>
     </message>
 </context>
 <context>
@@ -1769,6 +2100,57 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Password</source>
         <translation>密码</translation>
+    </message>
+</context>
+<context>
+    <name>EditTrustTunnel</name>
+    <message>
+        <source>Form</source>
+        <translation>表单</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Health Check</source>
+        <translation>健康检查</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>bbr</source>
+        <translation>bbr</translation>
+    </message>
+    <message>
+        <source>cubic</source>
+        <translation>cubic</translation>
+    </message>
+    <message>
+        <source>reno</source>
+        <translation>reno</translation>
+    </message>
+    <message>
+        <source>bbr_standard</source>
+        <translation>bbr_standard</translation>
+    </message>
+    <message>
+        <source>bbr2</source>
+        <translation>bbr2</translation>
+    </message>
+    <message>
+        <source>bbr_variant</source>
+        <translation>bbr_variant</translation>
+    </message>
+    <message>
+        <source>Congestion Control</source>
+        <translation>拥塞控制</translation>
+    </message>
+    <message>
+        <source>QUIC</source>
+        <translation>QUIC</translation>
     </message>
 </context>
 <context>
@@ -1917,50 +2299,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Persistent Keepalive</source>
         <translation>持久保持活动</translation>
-    </message>
-    <message>
-        <source>Enable</source>
-        <translation>启用</translation>
-    </message>
-    <message>
-        <source>Junk Packet Count</source>
-        <translation>垃圾数据包数量</translation>
-    </message>
-    <message>
-        <source>Junk Packet Min Size</source>
-        <translation>垃圾数据包最小尺寸</translation>
-    </message>
-    <message>
-        <source>Junk Packet Max Size</source>
-        <translation>垃圾数据包最大尺寸</translation>
-    </message>
-    <message>
-        <source>Init Packet Junk Size</source>
-        <translation>初始数据包垃圾大小</translation>
-    </message>
-    <message>
-        <source>Response Packet Junk Size</source>
-        <translation>响应数据包垃圾大小</translation>
-    </message>
-    <message>
-        <source>Init Packet Magic Header</source>
-        <translation>初始数据包魔术报头</translation>
-    </message>
-    <message>
-        <source>Response Packet Magic Header</source>
-        <translation>响应数据包魔术报头</translation>
-    </message>
-    <message>
-        <source>Underload Packet Magic Header</source>
-        <translation>欠载数据包魔法报头</translation>
-    </message>
-    <message>
-        <source>Transport Header Magic Header</source>
-        <translation>传送报头魔法报头</translation>
-    </message>
-    <message>
-        <source>Amnezia Settings</source>
-        <translation>Amnezia 设置</translation>
     </message>
 </context>
 <context>
@@ -2123,20 +2461,12 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>分组</translation>
     </message>
     <message>
-        <source>Return</source>
-        <translation>返回</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
         <source>Add profile from clipboard</source>
         <translation>从剪贴板添加配置档</translation>
-    </message>
-    <message>
-        <source>Del</source>
-        <translation>Del</translation>
     </message>
     <message>
         <source>Debug Info</source>
@@ -2146,7 +2476,11 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <source>Copy Link</source>
         <translation>复制链接</translation>
     </message>
-	<message>
+    <message>
+        <source>Export Xray config</source>
+        <translation>导出 Xray 配置</translation>
+    </message>
+    <message>
         <source>Copy Test Result</source>
         <translation>复制测试结果</translation>
     </message>
@@ -2158,7 +2492,7 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <source>Export Sing-box config</source>
         <translation>导出 Sing-box 配置</translation>
     </message>
-	  <message>
+    <message>
         <source>Disable</source>
         <translation>禁用</translation>
     </message>
@@ -2294,45 +2628,9 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <source>Tun Mode</source>
         <translation>Tun 模式</translation>
     </message>
-	<message>
-        <source>Enable AdBlock</source>
-        <translation>启用广告屏蔽</translation>
-    </message>
-	<message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables the following config to be used as egress, useful for bypassing services restrciting non-warp VPNs&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用以下配置作为出口(egress)使用，对于绕过限制非 warp VPNs 的服务很有用&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-	<message>
-        <source>Enable Warp</source>
-        <translation>启用 Warp</translation>
-    </message>
-	<message>
-        <source>Endpoint</source>
-        <translation>端点</translation>
-    </message>
-	<message>
-        <source>Private Key</source>
-        <translation>私钥</translation>
-    </message>
-	<message>
-        <source>Public Key</source>
-        <translation>公钥</translation>
-    </message>
-	<message>
-        <source>Interface Addresses</source>
-        <translation>接口地址</translation>
-    </message>
     <message>
         <source>Enable System Proxy</source>
         <translation>启用系统代理</translation>
-    </message>
-	<message>
-        <source>Generate Warp Config</source>
-        <translation>生成 Warp 配置</translation>
-    </message>
-	<message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gets a new config from cloudflare API&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;从 cloudflare API 获取一个新配置&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Enable Tun</source>
@@ -2377,10 +2675,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Resolve domain</source>
         <translation>解析(服务器)域名</translation>
-    </message>
-    <message>
-        <source>Export %1 config</source>
-        <translation>导出 %1 配置</translation>
     </message>
     <message>
         <source>Routing Settings</source>
@@ -2467,16 +2761,8 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>URL 测试选定项</translation>
     </message>
     <message>
-        <source>Ctrl+Shift+S</source>
-        <translation>Ctrl+Shift+S</translation>
-    </message>
-    <message>
         <source>Url Test Group</source>
         <translation>URL 测试分组</translation>
-    </message>
-    <message>
-        <source>Ctrl+Shift+G</source>
-        <translation>Ctrl+Shift+G</translation>
     </message>
     <message>
         <source>Hidden menu</source>
@@ -2491,10 +2777,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>移除无效项</translation>
     </message>
     <message>
-        <source>Ctrl+Alt+I</source>
-        <translation>Ctrl+Alt+I</translation>
-    </message>
-    <message>
         <source>If you have trouble starting VPN, you can force reset Core process here and then try starting the profile again. The error is %1</source>
         <translation>如果启动 VPN 时有问题，您可以在这里强制重置 Core 进程，然后再次尝试启动配置档。错误是 %1</translation>
     </message>
@@ -2505,6 +2787,10 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Remove %1 Invalid item(s) ?</source>
         <translation>移除 %1 个无效项吗？</translation>
+    </message>
+    <message>
+        <source>Enable Filter</source>
+        <translation>启用筛选</translation>
     </message>
     <message>
         <source>Include:</source>
@@ -2537,6 +2823,94 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>IP Out</source>
         <translation>IP 出口</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>总计</translation>
+    </message>
+    <message>
+        <source>Downloaded</source>
+        <translation>已下载</translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation>已上传</translation>
+    </message>
+    <message>
+        <source>Outbound Mode</source>
+        <translation>出站模式</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>规则模式</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation>全局</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Switch Config</source>
+        <translation>切换配置</translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation>(空)</translation>
+    </message>
+    <message>
+        <source>(no groups)</source>
+        <translation>(无分组)</translation>
+    </message>
+    <message>
+        <source>Top Processes</source>
+        <translation>活跃进程</translation>
+    </message>
+    <message>
+        <source>(idle)</source>
+        <translation>(空闲)</translation>
+    </message>
+    <message>
+        <source>Copy Terminal Proxy Command</source>
+        <translation>复制终端代理命令</translation>
+    </message>
+    <message>
+        <source>Throne</source>
+        <translation>Throne</translation>
+    </message>
+    <message>
+        <source>Terminal proxy command copied to clipboard</source>
+        <translation>终端代理命令已复制到剪贴板</translation>
+    </message>
+    <message>
+        <source> Test result(s) copied to clipboard!</source>
+        <translation> 测试结果已复制到剪贴板！</translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation>进程</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>设备</translation>
+    </message>
+    <message>
+        <source>HTTP Capture</source>
+        <translation>HTTP 捕获</translation>
+    </message>
+    <message>
+        <source>HTTP Decrypt</source>
+        <translation>HTTP 解密</translation>
+    </message>
+    <message>
+        <source>HTTP Rewrite</source>
+        <translation>HTTP 重写</translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation>面板</translation>
     </message>
     <message>
         <source>Replace domain server addresses with their resolved IPs?</source>
@@ -2790,6 +3164,141 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
 </context>
 <context>
+    <name>MorePage</name>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <source>App preferences</source>
+        <translation>应用偏好</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Theme and fonts</source>
+        <translation>主题与字体</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Routing and DNS rules</source>
+        <translation>路由和 DNS 规则</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>模块</translation>
+    </message>
+    <message>
+        <source>Not yet implemented</source>
+        <translation>尚未实现</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>配置档</translation>
+    </message>
+    <message>
+        <source>Manage subscription groups</source>
+        <translation>管理订阅分组</translation>
+    </message>
+    <message>
+        <source>License &amp; Update</source>
+        <translation>授权与更新</translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>Scripts</source>
+        <translation>脚本</translation>
+    </message>
+</context>
+<context>
+    <name>NetworkInfoCard</name>
+    <message>
+        <source>Network</source>
+        <translation>传输(网络)</translation>
+    </message>
+    <message>
+        <source>—</source>
+        <translation>—</translation>
+    </message>
+    <message>
+        <source>Active profile</source>
+        <translation>当前配置档</translation>
+    </message>
+    <message>
+        <source>Outbound mode</source>
+        <translation>出站模式</translation>
+    </message>
+    <message>
+        <source>External IP</source>
+        <translation>外部 IP</translation>
+    </message>
+</context>
+<context>
+    <name>PlaceholderPage</name>
+    <message>
+        <source>Throne does not implement this feature yet</source>
+        <translation>Throne 暂未实现此功能</translation>
+    </message>
+</context>
+<context>
+    <name>PolicyPage</name>
+    <message>
+        <source>Manage Groups</source>
+        <translation>管理分组</translation>
+    </message>
+    <message>
+        <source>Update Subscription</source>
+        <translation>更新订阅</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation>全局</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>规则模式</translation>
+    </message>
+    <message>
+        <source>Policy Groups</source>
+        <translation>策略组</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesTableFilterHeader</name>
+    <message>
+        <source>Filter...</source>
+        <translation>筛选...</translation>
+    </message>
+    <message>
+        <source>Filter by country...</source>
+        <translation>按国家筛选...</translation>
+    </message>
+    <message>
+        <source>Disable Filter</source>
+        <translation>禁用筛选</translation>
+    </message>
+    <message>
+        <source>Enable Filter</source>
+        <translation>启用筛选</translation>
+    </message>
+</context>
+<context>
     <name>ProfilesTableModel</name>
     <message>
         <source>Type</source>
@@ -2828,6 +3337,99 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>QT_LAYOUT_DIRECTION</source>
         <translation>LTR</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Request with proxy but no profile started.</source>
+        <translation>用代理请求，但未启动代理配置档。</translation>
+    </message>
+    <message>
+        <source>Proxy: %1
+Direct: %2</source>
+        <translation>代理: %1
+直连: %2</translation>
+    </message>
+    <message>
+        <source>Download Profiles</source>
+        <translation>下载配置档</translation>
+    </message>
+    <message>
+        <source>Requesting profile error: %1</source>
+        <translation>请求配置档时出错: %1</translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Not official support platform</source>
+        <translation>非官方支持平台</translation>
+    </message>
+    <message>
+        <source>Requesting update error: %1</source>
+        <translation>请求更新时出错：%1</translation>
+    </message>
+    <message>
+        <source>No update</source>
+        <translation>无更新</translation>
+    </message>
+    <message>
+        <source>Update found: %1
+Release note:
+%2</source>
+        <translation>发现更新: %1
+更新日志:
+%2</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>在浏览器打开</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Update is ready, restart to install?</source>
+        <translation>更新已准备好，重启进行安装吗？</translation>
+    </message>
+    <message>
+        <source>Used: %1 Remain: %2 Expire: %3</source>
+        <translation>已用 %1 剩余 %2 过期 %3</translation>
+    </message>
+    <message>
+        <source>Chain Proxy</source>
+        <translation>链式代理</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Local DNS and Tun mode do not work together, please set an IP to be used as the Local DNS server in the Routing Settings -&gt; Local override</source>
+        <translation>本地 NDS 和 Tun 模式不能同时使用，请在「路由设置 → 本地覆盖」中设置一个 IP 用作本地 DNS 服务器</translation>
+    </message>
+    <message>
+        <source>Manual select</source>
+        <translation>手动选择</translation>
+    </message>
+    <message>
+        <source>Auto by latency</source>
+        <translation>自动测速</translation>
+    </message>
+    <message>
+        <source>Fallback</source>
+        <translation>故障转移</translation>
+    </message>
+    <message>
+        <source>Load balance</source>
+        <translation>负载均衡</translation>
+    </message>
+    <message>
+        <source>Smart</source>
+        <translation>智能</translation>
     </message>
 </context>
 <context>
@@ -2891,16 +3493,16 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>删除</translation>
     </message>
     <message>
-        <source>Rule Attributes</source>
-        <translation>规则属性</translation>
+        <source>Preview</source>
+        <translation>预览</translation>
     </message>
     <message>
-        <source>Attribute</source>
-        <translation>属性</translation>
+        <source>Rule Settings</source>
+        <translation>规则设置</translation>
     </message>
     <message>
-        <source>Name_Placeholder</source>
-        <translation>名称_占位符</translation>
+        <source>Action</source>
+        <translation>动作</translation>
     </message>
     <message>
         <source>Import JSON</source>
@@ -2971,6 +3573,10 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>配置档中没有有效的规则</translation>
     </message>
     <message>
+        <source>Check attributes to show as tabs; unchecking clears their values.</source>
+        <translation>勾选属性以显示为标签；取消勾选会清空其值。</translation>
+    </message>
+    <message>
         <source>Some rules could not be added, fix them before saving:
 </source>
         <translation>某些规则无法添加，请在保存前修复它们：
@@ -2986,6 +3592,128 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
 </context>
 <context>
+    <name>RulesPage</name>
+    <message>
+        <source>Rules</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Rules are evaluated top-to-bottom; the first match wins.</source>
+        <translation>规则按从上到下顺序判定，首个匹配生效。</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>ID</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>+</source>
+        <translation>+</translation>
+    </message>
+    <message>
+        <source>−</source>
+        <translation>−</translation>
+    </message>
+    <message>
+        <source>Reset Counters</source>
+        <translation>重置计数器</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>No active route profile.</source>
+        <translation>没有活动的路由配置档。</translation>
+    </message>
+    <message>
+        <source>Delete rule</source>
+        <translation>删除规则</translation>
+    </message>
+    <message>
+        <source>Remove the selected rule?</source>
+        <translation>删除选中的规则？</translation>
+    </message>
+</context>
+<context>
+    <name>SideBar</name>
+    <message>
+        <source>Activity</source>
+        <translation>活动</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <source>Clients</source>
+        <translation>客户端</translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation>进程</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>设备</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>代理</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>HTTP</source>
+        <translation>HTTP</translation>
+    </message>
+    <message>
+        <source>Capture</source>
+        <translation>捕获</translation>
+    </message>
+    <message>
+        <source>Decrypt</source>
+        <translation>解密</translation>
+    </message>
+    <message>
+        <source>Rewrite</source>
+        <translation>重写</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation>面板</translation>
+    </message>
+</context>
+<context>
     <name>SpeedWidget</name>
     <message>
         <source>Proxy</source>
@@ -2994,6 +3722,17 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Direct</source>
         <translation>直连</translation>
+    </message>
+</context>
+<context>
+    <name>TopBar</name>
+    <message>
+        <source>System Proxy</source>
+        <translation>系统代理</translation>
+    </message>
+    <message>
+        <source>Enhanced Mode</source>
+        <translation>增强模式</translation>
     </message>
 </context>
 </TS>

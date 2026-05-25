@@ -9,13 +9,15 @@ namespace Configs {
     class RoutesRepo;
     class GroupsRepo;
     class ProfilesRepo;
+    class PolicyGroupsRepo;
+    class ImportedRulesRepo;
 
     void initDB(const std::string& dbPath);
 
     class DatabaseManager {
     private:
         Database db;
-        
+
         static void createEntityIdsTable(Database& db);
         void initializeRepos();
     public:
@@ -23,6 +25,8 @@ namespace Configs {
         std::unique_ptr<GroupsRepo> groupsRepo;
         std::unique_ptr<RoutesRepo> routesRepo;
         std::unique_ptr<SettingsRepo> settingsRepo;
+        std::unique_ptr<PolicyGroupsRepo> policyGroupsRepo;
+        std::unique_ptr<ImportedRulesRepo> importedRulesRepo;
 
         explicit DatabaseManager(const std::string& dbPath);
         ~DatabaseManager() = default;

@@ -13,7 +13,7 @@ class DialogBasicSettings : public QDialog {
     Q_OBJECT
 
 public:
-    explicit DialogBasicSettings(QWidget *parent = nullptr);
+    explicit DialogBasicSettings(QWidget *parent = nullptr, int initialTab = -1);
 
     ~DialogBasicSettings();
 

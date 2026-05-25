@@ -19,7 +19,7 @@ class DialogManageRoutes : public QDialog {
     Q_OBJECT
 
 public:
-    explicit DialogManageRoutes(QWidget *parent = nullptr);
+    explicit DialogManageRoutes(QWidget *parent = nullptr, int initialTab = -1);
 
     ~DialogManageRoutes() override;
 

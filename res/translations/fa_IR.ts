@@ -2,14 +2,10 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fa_IR" sourcelanguage="en">
 <context>
-    <name>QObject</name>
+    <name></name>
     <message>
-        <source>Request with proxy but no profile started.</source>
-        <translation type="unfinished">درخواست با پروکسی اما هیچ نمایه‌ای شروع نشده است.</translation>
-    </message>
-    <message>
-        <source>Could not open file.</source>
-        <translation type="unfinished">نمی‌توان پرونده را باز کرد.</translation>
+        <source>Select</source>
+        <translation type="unfinished">انتخاب</translation>
     </message>
     <message>
         <source>Proxy: %1
@@ -23,6 +19,10 @@ Direct: %2</source>
     <message>
         <source>Create new subscription group</source>
         <translation type="unfinished">ایجاد گروه اشتراک جدید</translation>
+    </message>
+    <message>
+        <source>Import HTTP proxy profile</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>url detected</source>
@@ -88,51 +88,74 @@ Deleted %3 Profiles:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Download Profiles</source>
+        <source>Request with proxy but no profile started.</source>
+        <translation type="unfinished">درخواست با پروکسی اما هیچ نمایه‌ای شروع نشده است.</translation>
+    </message>
+    <message>
+        <source>Could not open file.</source>
+        <translation type="unfinished">نمی‌توان پرونده را باز کرد.</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityPage</name>
+    <message>
+        <source>Latency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Requesting profile error: %1</source>
+        <source>Upload</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Update</source>
-        <translation type="unfinished">بروزرسانی</translation>
+        <source>Download</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Not official support platform</source>
-        <translation type="unfinished">پلتفرم پشتیبانی رسمی نیست</translation>
+        <source>Connections</source>
+        <translation type="unfinished">اتصال‌ها</translation>
     </message>
     <message>
-        <source>Requesting update error: %1</source>
-        <translation type="unfinished">خطای درخواست به‌روزرسانی: %1</translation>
+        <source>Total Traffic</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>No update</source>
-        <translation type="unfinished">بدون بروزرسانی جدید</translation>
+        <source>Traffic</source>
+        <translation type="unfinished">ترافیک</translation>
     </message>
     <message>
-        <source>Update found: %1
-Release note:
-%2</source>
-        <translation type="unfinished">به‌روزرسانی یافت شد: %1
-یادداشت انتشار:
-%2</translation>
+        <source>—</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Open in browser</source>
-        <translation type="unfinished">در مرور گر باز شود</translation>
+        <source>Not measured</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Close</source>
-        <translation type="unfinished">بستن</translation>
+        <source>0 B/s</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Update is ready, restart to install?</source>
-        <translation type="unfinished">به روز رسانی آماده است، برای نصب مجدد راه اندازی شود؟</translation>
+        <source>Active</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Select</source>
+        <source>0 B</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>/s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Proxy %1/s  Direct %2/s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 ↑  %2 ↓</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -185,10 +208,6 @@ Release note:
     <message>
         <source>Custom Inbound</source>
         <translation>ورودی سفارشی</translation>
-    </message>
-    <message>
-        <source>Concurrent</source>
-        <translation>هم زمان</translation>
     </message>
     <message>
         <source>Security</source>
@@ -268,8 +287,96 @@ Release note:
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Inbound Username</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inbound Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Authorization</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable Mixed Inbound</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use proxy for subscription request, update request etc&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart Proxy On System Proxy Disable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Testing</source>
+        <translation type="unfinished">آزمایش کردن</translation>
+    </message>
+    <message>
+        <source>Concurrency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Logging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sing-box Log level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Xray Log level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Log Filtering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Include Keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Include Regex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Include Rules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Exclude Rules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exclude Keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exclude Regex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, If the currently active profile needs to be removed, it will be stopped and removed, otherwise it will not be removed at all&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Allow stopping the active profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Disable Traffic Stats</source>
         <translation>غیرفعال کردن آمار ترافیک</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A DNS server for local use will be deployed on this port&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DNS Server Port</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>NTP Settings</source>
@@ -372,10 +479,6 @@ Release note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Loglevel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Mux Concurrency</source>
         <translation type="unfinished"></translation>
     </message>
@@ -389,6 +492,50 @@ Release note:
     </message>
     <message>
         <source>Xray VLESS Preference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Backup and Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Create Backup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Create a portable backup file. Choose which parts to include:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Profiles (groups and proxies)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Routing profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished">تنظیمات</translation>
+    </message>
+    <message>
+        <source>Custom icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Create Backup...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore Backup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore from a backup file. You can choose which parts to restore; each selected part replaces the current data. The application restarts after restore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore from Backup...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -440,10 +587,6 @@ Release note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Test Settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Only Country</source>
         <translation type="unfinished"></translation>
     </message>
@@ -469,7 +612,7 @@ Release note:
     </message>
     <message>
         <source>Select</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">انتخاب</translation>
     </message>
     <message>
         <source>Enable Custom Icons</source>
@@ -489,6 +632,104 @@ Release note:
     </message>
     <message>
         <source>Image Files (*.png)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select at least one part to include in the backup.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Throne Backup (*.thrbackup)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Backup Failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to create database snapshot: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to read database snapshot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot write to: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation type="unfinished">نمایه‌ها</translation>
+    </message>
+    <message>
+        <source>Backup Created</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Backup created successfully:
+%1
+
+Included: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore Failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot open backup file: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not a valid Throne backup file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsupported backup format version: %1.
+This backup may have been created with a newer version of the application.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This backup file does not contain any restorable data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Backup created on %1.
+Select which parts to restore:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>unknown date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+Throne will restart to complete the restore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select at least one part to restore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to create temporary file for restore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to restore database: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore Complete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. Throne will now restart for the changes to take effect.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -642,6 +883,14 @@ Release note:
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>EarlyData Length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Multi Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Max Concurrency</source>
         <translation type="unfinished"></translation>
     </message>
@@ -663,6 +912,26 @@ Release note:
     </message>
     <message>
         <source>X Padding Bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XPadding Obfs Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XPadding Key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XPadding Header</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XPadding Placement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XPadding Method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -732,6 +1001,14 @@ Release note:
     <message>
         <source>Application layer protocol negotiation, clear text. Please separate them with commas.</source>
         <translation>مذاکره پروتکل لایه برنامه، متن آشکار. لطفاً آن‌ها را با ویرگول جدا کنید.</translation>
+    </message>
+    <message>
+        <source>Custom (Xray outbound)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Custom (Xray config)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Not set</source>
@@ -1012,14 +1289,6 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
         <translation>از بین بردن</translation>
     </message>
     <message>
-        <source>Outbound Domain Strategy</source>
-        <translation>راهبرد دامنه خروجی</translation>
-    </message>
-    <message>
-        <source>Inbound Domain Strategy</source>
-        <translation>راهبرد دامنه ورودی</translation>
-    </message>
-    <message>
         <source>Enable FakeIP</source>
         <translation>فعال کردن IP جعلی</translation>
     </message>
@@ -1112,15 +1381,23 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
         <translation>اجازه اتصال به LAN</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolve domains to IP before connect, also affects the server address as well&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;examples:&lt;br/&gt;tls://8.8.8.8&lt;br/&gt;https://domain/path&lt;/p&gt;&lt;p&gt;tcp://8.8.8.8:1234&lt;/p&gt;&lt;p&gt;dhcp://auto&lt;/p&gt;&lt;p&gt;h3://domain/path&lt;/p&gt;&lt;p&gt;quic://domain:4632&lt;/p&gt;&lt;p&gt;etc&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Remote Rule-set Mirror</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Used as default strategy when resolving outbound/dns server Domain addresses&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default Domain Strategy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Resolve Domain Strategy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1145,6 +1422,50 @@ For more information, see the document &quot;Configuration/DNS&quot;.</source>
     </message>
     <message>
         <source>jsDelivr(CDN)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Warp</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables the following config to be used as egress, useful for bypassing services restrciting non-warp VPNs&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Warp</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Private Key</source>
+        <translation type="unfinished">کلید خصوصی</translation>
+    </message>
+    <message>
+        <source>Public Key</source>
+        <translation type="unfinished">کلید عمومی</translation>
+    </message>
+    <message>
+        <source>Interface Addresses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gets a new config from cloudflare API&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Generate Warp Config</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, domains destined for direct outbound will also be resolved using direct dns&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable DNS Routing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1244,6 +1565,18 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Bind Interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IPv4 Bind Address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IPv6 Bind Address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>TCP Fast Open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1300,6 +1633,14 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h4 style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a name=&quot;query_server_name&quot;/&gt;&lt;span style=&quot; font-size:medium; font-weight:700;&quot;&gt;q&lt;/span&gt;&lt;span style=&quot; font-size:medium; font-weight:700;&quot;&gt;uery_server_name in sing-box&lt;/span&gt;&lt;/h4&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ECH Server Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Certificate sha256</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1337,6 +1678,14 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <source>Name cannot be empty.</source>
         <translation>نام نمیتواند خالی باشد</translation>
     </message>
+    <message>
+        <source>Profiles that use an extra core can only be the final hop in the chain. Move it to the top of the list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only one extra-core profile is allowed in a chain.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>EditCustom</name>
@@ -1353,12 +1702,31 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>JSON خروجی، لطفاً مستندات را بخوانید.</translation>
     </message>
     <message>
+        <source>Xray outbound JSON, please read the Xray documentation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Xray full config (Throne adds a socks inbound and uses sing-box for tun/routing).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Please fill the complete config.</source>
         <translation>لطفاً پیکربندی کامل را پر کنید.</translation>
     </message>
     <message>
         <source>Name cannot be empty.</source>
         <translation>نام نمیتواند خالی باشد</translation>
+    </message>
+</context>
+<context>
+    <name>EditDirect</name>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished">فرم</translation>
+    </message>
+    <message>
+        <source>Use the Advanced section to specify bind options</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1487,6 +1855,64 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
 </context>
 <context>
+    <name>EditJuicity</name>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished">فرم</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished">کلمه عبور</translation>
+    </message>
+    <message>
+        <source>UUID</source>
+        <translation type="unfinished">شناسه یکتا</translation>
+    </message>
+</context>
+<context>
+    <name>EditNaive</name>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished">فرم</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished">کلمه عبور</translation>
+    </message>
+    <message>
+        <source>UDP over TCP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation type="unfinished">نام کاربری</translation>
+    </message>
+    <message>
+        <source>bbr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>bbr2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cubic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>reno</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Congestion Control</source>
+        <translation type="unfinished">کنترل ازدحام</translation>
+    </message>
+    <message>
+        <source>QUIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EditSSH</name>
     <message>
         <source>EditSSH</source>
@@ -1550,6 +1976,33 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Plugin</source>
         <translation>پلاگین</translation>
+    </message>
+</context>
+<context>
+    <name>EditShadowTLS</name>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished">فرم</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished">کلمه عبور</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation type="unfinished">نسخه</translation>
     </message>
 </context>
 <context>
@@ -1647,6 +2100,57 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Password</source>
         <translation type="unfinished">کلمه عبور</translation>
+    </message>
+</context>
+<context>
+    <name>EditTrustTunnel</name>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished">فرم</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished">کلمه عبور</translation>
+    </message>
+    <message>
+        <source>Health Check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation type="unfinished">نام کاربری</translation>
+    </message>
+    <message>
+        <source>bbr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cubic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>reno</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>bbr_standard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>bbr2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>bbr_variant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Congestion Control</source>
+        <translation type="unfinished">کنترل ازدحام</translation>
+    </message>
+    <message>
+        <source>QUIC</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1795,50 +2299,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Persistent Keepalive</source>
         <translation>نگه‌داری پایدار</translation>
-    </message>
-    <message>
-        <source>Enable</source>
-        <translation type="unfinished">فعال کردن</translation>
-    </message>
-    <message>
-        <source>Junk Packet Count</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Junk Packet Min Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Junk Packet Max Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Init Packet Junk Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Response Packet Junk Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Init Packet Magic Header</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Response Packet Magic Header</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Underload Packet Magic Header</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Transport Header Magic Header</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Amnezia Settings</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2009,10 +2469,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>آغازکردن</translation>
     </message>
     <message>
-        <source>Return</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>متوقف کردن</translation>
     </message>
@@ -2029,10 +2485,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>از بین بردن</translation>
     </message>
     <message>
-        <source>Del</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Debug Info</source>
         <translation>اطلاعات اشکال زدایی</translation>
     </message>
@@ -2047,10 +2499,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Clear Test Result</source>
         <translation>نتایج تست پاک شود</translation>
-    </message>
-    <message>
-        <source>Export %1 config</source>
-        <translation>استخراج پیکربندی %1</translation>
     </message>
     <message>
         <source>Reset Traffic</source>
@@ -2154,6 +2602,14 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
     <message>
         <source>Refresh Column Widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export Xray config</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy Test Result</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2297,16 +2753,8 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>تست نشانی انتخاب‌شده</translation>
     </message>
     <message>
-        <source>Ctrl+Shift+S</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Url Test Group</source>
         <translation>تست نشانی گروه</translation>
-    </message>
-    <message>
-        <source>Ctrl+Shift+G</source>
-        <translation></translation>
     </message>
     <message>
         <source>Hidden menu</source>
@@ -2321,10 +2769,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>حذف موارد نادرست</translation>
     </message>
     <message>
-        <source>Ctrl+Alt+I</source>
-        <translation>Ctrl+Alt+I</translation>
-    </message>
-    <message>
         <source>If you have trouble starting VPN, you can force reset Core process here and then try starting the profile again. The error is %1</source>
         <translation>اگر در راه‌اندازی VPN مشکل دارید، می‌توانید فرآیند هسته را اینجا بازنشانی کنید و سپس دوباره نمایه را راه‌اندازی کنید. خطا: %1</translation>
     </message>
@@ -2335,6 +2779,10 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Remove %1 Invalid item(s) ?</source>
         <translation>حذف %1 مورد نادرست؟</translation>
+    </message>
+    <message>
+        <source>Enable Filter</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Include:</source>
@@ -2366,6 +2814,102 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
     <message>
         <source>IP Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outbound Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation type="unfinished">مستقیم</translation>
+    </message>
+    <message>
+        <source>Switch Config</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(empty)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(no groups)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top Processes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(idle)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy Terminal Proxy Command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Throne</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terminal proxy command copied to clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> Test result(s) copied to clipboard!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP Capture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP Decrypt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP Rewrite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2435,6 +2979,10 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Routing Menu</source>
         <translation>منوی مسیریابی</translation>
+    </message>
+    <message>
+        <source>Export Sing-box config</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Restart Core</source>
@@ -2616,6 +3164,141 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
 </context>
 <context>
+    <name>MorePage</name>
+    <message>
+        <source>More</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>App preferences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theme and fonts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation type="unfinished">دی‌ان‌اس</translation>
+    </message>
+    <message>
+        <source>Routing and DNS rules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not yet implemented</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation type="unfinished">نمایه‌ها</translation>
+    </message>
+    <message>
+        <source>Manage subscription groups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>License &amp; Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scripts</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NetworkInfoCard</name>
+    <message>
+        <source>Network</source>
+        <translation type="unfinished">شبکه</translation>
+    </message>
+    <message>
+        <source>—</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Active profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outbound mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>External IP</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PlaceholderPage</name>
+    <message>
+        <source>Throne does not implement this feature yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PolicyPage</name>
+    <message>
+        <source>Manage Groups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update Subscription</source>
+        <translation type="unfinished">به روز رسانی اشتراک</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation type="unfinished">مستقیم</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Policy Groups</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesTableFilterHeader</name>
+    <message>
+        <source>Filter...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filter by country...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable Filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ProfilesTableModel</name>
     <message>
         <source>Type</source>
@@ -2659,6 +3342,59 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
 <context>
     <name>QObject</name>
     <message>
+        <source>Request with proxy but no profile started.</source>
+        <translation type="unfinished">درخواست با پروکسی اما هیچ نمایه‌ای شروع نشده است.</translation>
+    </message>
+    <message>
+        <source>Proxy: %1
+Direct: %2</source>
+        <translation type="unfinished">پروکسی: %1 مستقیم: %2</translation>
+    </message>
+    <message>
+        <source>Download Profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Requesting profile error: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation type="unfinished">بروزرسانی</translation>
+    </message>
+    <message>
+        <source>Not official support platform</source>
+        <translation type="unfinished">پلتفرم پشتیبانی رسمی نیست</translation>
+    </message>
+    <message>
+        <source>Requesting update error: %1</source>
+        <translation type="unfinished">خطای درخواست به‌روزرسانی: %1</translation>
+    </message>
+    <message>
+        <source>No update</source>
+        <translation type="unfinished">بدون بروزرسانی جدید</translation>
+    </message>
+    <message>
+        <source>Update found: %1
+Release note:
+%2</source>
+        <translation type="unfinished">به‌روزرسانی یافت شد: %1
+یادداشت انتشار:
+%2</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation type="unfinished">در مرور گر باز شود</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished">بستن</translation>
+    </message>
+    <message>
+        <source>Update is ready, restart to install?</source>
+        <translation type="unfinished">به روز رسانی آماده است، برای نصب مجدد راه اندازی شود؟</translation>
+    </message>
+    <message>
         <source>Used: %1 Remain: %2 Expire: %3</source>
         <translation>استفاده‌شده: %1 باقی‌مانده: %2 انقضا: %3</translation>
     </message>
@@ -2672,6 +3408,26 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
     <message>
         <source>Local DNS and Tun mode do not work together, please set an IP to be used as the Local DNS server in the Routing Settings -&gt; Local override</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual select</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto by latency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Load balance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Smart</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2736,16 +3492,16 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>از بین بردن</translation>
     </message>
     <message>
-        <source>Rule Attributes</source>
-        <translation>ویژگی‌های قانون</translation>
+        <source>Preview</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Attribute</source>
-        <translation>ویژگی</translation>
+        <source>Rule Settings</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Name_Placeholder</source>
-        <translation>جای‌نما_نام</translation>
+        <source>Action</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Import JSON</source>
@@ -2816,6 +3572,10 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
         <translation>هیچ قانون معتبری در نمایه وجود ندارد</translation>
     </message>
     <message>
+        <source>Check attributes to show as tabs; unchecking clears their values.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Some rules could not be added, fix them before saving:
 </source>
         <translation>برخی قوانین اضافه نشدند، قبل از ذخیره آن‌ها را اصلاح کنید:
@@ -2831,6 +3591,128 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     </message>
 </context>
 <context>
+    <name>RulesPage</name>
+    <message>
+        <source>Rules</source>
+        <translation type="unfinished">قوانین</translation>
+    </message>
+    <message>
+        <source>Rules are evaluated top-to-bottom; the first match wins.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source></source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation type="unfinished">نوع</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>−</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset Counters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No active route profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delete rule</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove the selected rule?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SideBar</name>
+    <message>
+        <source>Activity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clients</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation type="unfinished">پروکسی</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation type="unfinished">قوانین</translation>
+    </message>
+    <message>
+        <source>HTTP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Capture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decrypt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rewrite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SpeedWidget</name>
     <message>
         <source>Proxy</source>
@@ -2839,6 +3721,17 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Direct</source>
         <translation>مستقیم</translation>
+    </message>
+</context>
+<context>
+    <name>TopBar</name>
+    <message>
+        <source>System Proxy</source>
+        <translation type="unfinished">پروکسی سیستمی</translation>
+    </message>
+    <message>
+        <source>Enhanced Mode</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

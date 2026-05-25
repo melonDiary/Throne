@@ -11,6 +11,8 @@
 #include "include/configs/common/utils.h"
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
+#include "include/database/PolicyGroupsRepo.h"
+#include "include/database/ImportedRulesRepo.h"
 
 namespace Subscription {
 
@@ -631,8 +633,42 @@ namespace Subscription {
                 }
     
                 if (ent == nullptr) continue;
-    
+
                 updated_order += ent;
+            }
+
+            for (const auto& g : clash_config.proxy_groups) {
+                PendingProxyGroup pg;
+                pg.name = g.name;
+                pg.type = g.type;
+                pg.proxies = g.proxies;
+                pg.url = g.url;
+                pg.interval = g.interval;
+                pending_proxy_groups.append(pg);
+            }
+
+            int ruleOrder = 0;
+            for (const auto& r : clash_config.rules) {
+                if (r.raw.empty()) continue;
+                auto rule = std::make_shared<Configs::ImportedRule>();
+                // Parse "TYPE,VALUE,POLICY" / "TYPE,VALUE,POLICY,no-resolve" / "MATCH,POLICY"
+                QString raw = QString::fromStdString(r.raw).trimmed();
+                if (raw.isEmpty() || raw.startsWith('#')) continue;
+                auto parts = raw.split(',');
+                for (auto& p : parts) p = p.trimmed();
+                if (parts.size() == 1) {
+                    // unrecognized shorthand
+                    rule->raw_type = parts[0];
+                } else if (parts.size() == 2) {
+                    rule->raw_type = parts[0];
+                    rule->policy_name = parts[1];
+                } else {
+                    rule->raw_type = parts[0];
+                    rule->raw_value = parts[1];
+                    rule->policy_name = parts[2];
+                }
+                rule->order_idx = ruleOrder++;
+                pending_imported_rules.append(rule);
             }
         } catch (const fkyaml::exception &ex) {
             runOnUiThread([=] {
@@ -764,6 +800,66 @@ namespace Subscription {
         content.clear();
         Configs::dataManager->profilesRepo->AddProfileBatch(rawUpdater->updated_order, rawUpdater->gid_add_to);
         MW_show_log(">>>>>>>> " + QObject::tr("Process complete, applying..."));
+
+        // Flush imported Clash proxy-groups + rules under this subscription gid.
+        // Only when we have a real subscription gid (not ad-hoc clipboard adds).
+        if (rawUpdater->gid_add_to >= 0) {
+            QMap<QString, int> nameToProfileId;
+            for (const auto& ent : rawUpdater->updated_order) {
+                if (ent && ent->id >= 0 && ent->outbound) {
+                    nameToProfileId.insert(ent->outbound->name, ent->id);
+                }
+            }
+
+            QList<std::shared_ptr<Configs::PolicyGroup>> resolvedGroups;
+            QMap<QString, int> pgNameOrder;
+            for (int i = 0; i < rawUpdater->pending_proxy_groups.size(); ++i) {
+                pgNameOrder.insert(QString::fromStdString(rawUpdater->pending_proxy_groups[i].name), i);
+            }
+            for (const auto& pg : rawUpdater->pending_proxy_groups) {
+                auto entity = std::make_shared<Configs::PolicyGroup>();
+                entity->gid = rawUpdater->gid_add_to;
+                entity->name = QString::fromStdString(pg.name);
+                if (pg.type == "url-test" || pg.type == "fallback" || pg.type == "load-balance" || pg.type == "smart") {
+                    entity->type = QString::fromStdString(pg.type);
+                } else {
+                    entity->type = "select";
+                }
+                entity->test_url = QString::fromStdString(pg.url);
+                entity->test_interval = pg.interval;
+                for (const auto& memberName : pg.proxies) {
+                    Configs::PolicyMember m;
+                    QString qname = QString::fromStdString(memberName);
+                    if (auto it = nameToProfileId.find(qname); it != nameToProfileId.end()) {
+                        m.kind = Configs::PolicyMember::Profile;
+                        m.id = it.value();
+                        entity->members.append(m);
+                    } else if (pgNameOrder.contains(qname)) {
+                        // resolved to another policy group; placeholder id assigned post-write
+                        m.kind = Configs::PolicyMember::Group;
+                        m.id = pgNameOrder.value(qname); // temp: index into resolvedGroups
+                        entity->members.append(m);
+                    } // else: builtin DIRECT/REJECT/etc — ignored as a member
+                }
+                resolvedGroups.append(entity);
+            }
+            Configs::dataManager->policyGroupsRepo->ReplaceForGid(rawUpdater->gid_add_to, resolvedGroups);
+
+            // After IDs are assigned by ReplaceForGid, remap group-kind members
+            // (whose .id is still the temp index) to the actual policy_group.id.
+            for (auto& pg : resolvedGroups) {
+                bool changed = false;
+                for (auto& m : pg->members) {
+                    if (m.kind == Configs::PolicyMember::Group && m.id >= 0 && m.id < resolvedGroups.size()) {
+                        m.id = resolvedGroups[m.id]->id;
+                        changed = true;
+                    }
+                }
+                if (changed) Configs::dataManager->policyGroupsRepo->Save(pg);
+            }
+
+            Configs::dataManager->importedRulesRepo->ReplaceForGid(rawUpdater->gid_add_to, rawUpdater->pending_imported_rules);
+        }
 
         if (group != nullptr) {
             QList<std::shared_ptr<Configs::Profile>> out_all;

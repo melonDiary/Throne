@@ -88,6 +88,12 @@ namespace Configs {
         admin = Windows_IsInAdmin();
         Configs::dataManager->settingsRepo->windows_set_admin = admin;
 #else
+        if (API::defaultClient == nullptr) {
+            // RPC channel not yet wired up (core hasn't connected). Treat as
+            // non-privileged for now but skip the cache so a later call after
+            // setup_rpc() can probe for real.
+            return false;
+        }
         bool ok;
         auto isPrivileged = API::defaultClient->IsPrivileged(&ok);
         admin = ok && isPrivileged;

@@ -200,8 +200,22 @@ struct Proxies {
     std::string encryption;
 };
 
+struct ClashProxyGroup {
+    std::string name;
+    std::string type;
+    std::vector<std::string> proxies;
+    std::string url;
+    MyInt interval;
+};
+
+struct ClashRule {
+    std::string raw;
+};
+
 struct Clash {
     std::vector<Proxies> proxies;
+    std::vector<ClashProxyGroup> proxy_groups;
+    std::vector<ClashRule> rules;
 };
 
 void from_node(const fkyaml::node& node, MyBool& b);
@@ -220,6 +234,8 @@ void from_node(const fkyaml::node& node, obfs& opts);
 void from_node(const fkyaml::node& node, v2rayPlugin& opts);
 void from_node(const fkyaml::node& node, wgPeer& peer);
 void from_node(const fkyaml::node& node, Proxies& p);
+void from_node(const fkyaml::node& node, ClashProxyGroup& g);
+void from_node(const fkyaml::node& node, ClashRule& r);
 void from_node(const fkyaml::node& node, Clash& c);
 
 } // namespace clash

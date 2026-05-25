@@ -35,10 +35,14 @@
 
 #include "include/ui/mainwindow.h"
 
-DialogBasicSettings::DialogBasicSettings(QWidget *parent)
+DialogBasicSettings::DialogBasicSettings(QWidget *parent, int initialTab)
     : QDialog(parent), ui(new Ui::DialogBasicSettings) {
     ui->setupUi(this);
     ADD_ASTERISK(this);
+
+    if (initialTab >= 0 && initialTab < ui->tabWidget->count()) {
+        ui->tabWidget->setCurrentIndex(initialTab);
+    }
 
     // Common
     ui->inbound_socks_port_l->setText(ui->inbound_socks_port_l->text().replace("Socks", "Mixed (SOCKS+HTTP)"));
@@ -144,6 +148,7 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
         adjustSize();
     });
     //
+    ui->theme->addItem("Light");
     ui->theme->addItems(QStyleFactory::keys());
     ui->theme->addItem("QDarkStyle");
     ui->enable_custom_icon->setChecked(Configs::dataManager->settingsRepo->use_custom_icons);

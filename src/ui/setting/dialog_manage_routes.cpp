@@ -59,7 +59,7 @@ bool DialogManageRoutes::validate_dns_rules(const QString &rawString) {
     return true;
 }
 
-DialogManageRoutes::DialogManageRoutes(QWidget *parent) : QDialog(parent), ui(new Ui::DialogManageRoutes) {
+DialogManageRoutes::DialogManageRoutes(QWidget *parent, int initialTab) : QDialog(parent), ui(new Ui::DialogManageRoutes) {
     ui->setupUi(this);
     auto profiles = Configs::dataManager->routesRepo->GetAllRouteProfiles();
     for (const auto &item: profiles) {
@@ -207,6 +207,10 @@ DialogManageRoutes::DialogManageRoutes(QWidget *parent) : QDialog(parent), ui(ne
     });
 
     ADD_ASTERISK(this)
+
+    if (initialTab >= 0 && initialTab < ui->tabWidget->count()) {
+        ui->tabWidget->setCurrentIndex(initialTab);
+    }
 }
 
 void DialogManageRoutes::updateCurrentRouteProfile(int idx) {

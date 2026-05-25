@@ -75,7 +75,7 @@ namespace Configs {
         bool mux_padding = false;
         int mux_concurrency = 8;
         bool mux_default_on = false;
-        QString theme = "0";
+        QString theme = "Light";
         int language = 0;
         QString font = "";
         int font_size = 0;
@@ -99,6 +99,8 @@ namespace Configs {
         bool show_system_dns = false;
         bool use_custom_icons = false;
         bool skip_delete_confirmation = false;
+
+        int last_page_id = 4; // ThroneShell::PageId::Policy
 
         // Network
         bool net_use_proxy = false;
@@ -129,6 +131,7 @@ namespace Configs {
 
         // Routing
         int current_route_id = 1;
+        QString routing_mode = "rule"; // "rule" | "global" | "direct"
         QString remote_dns = "tls://8.8.8.8";
         QString remote_dns_strategy = "";
         QString direct_dns = "localhost";

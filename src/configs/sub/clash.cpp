@@ -286,8 +286,22 @@ void from_node(const fkyaml::node& node, Proxies& p) {
     load_opt(node, "encryption", p.encryption);
 }
 
+void from_node(const fkyaml::node& node, ClashProxyGroup& g) {
+    load_opt(node, "name", g.name);
+    load_opt(node, "type", g.type);
+    load_opt(node, "proxies", g.proxies);
+    load_opt(node, "url", g.url);
+    load_opt(node, "interval", g.interval);
+}
+
+void from_node(const fkyaml::node& node, ClashRule& r) {
+    if (node.is_string()) r.raw = node.get_value_ref<const std::string&>();
+}
+
 void from_node(const fkyaml::node& node, Clash& c) {
     load_opt(node, "proxies", c.proxies);
+    load_opt(node, "proxy-groups", c.proxy_groups);
+    load_opt(node, "rules", c.rules);
 }
 
 } // namespace clash

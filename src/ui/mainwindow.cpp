@@ -17,6 +17,18 @@
 #include "include/ui/setting/dialog_vpn_settings.h"
 #include "include/ui/setting/dialog_hotkey.h"
 
+#include "include/ui/shell/PageId.h"
+#include "include/ui/shell/SideBar.h"
+#include "include/ui/shell/TopBar.h"
+#include "include/ui/shell/PillToggle.h"
+#include "include/ui/pages/PlaceholderPage.h"
+#include "include/ui/pages/LegacyShimPage.h"
+#include "include/ui/pages/PolicyPage.h"
+#include "include/ui/pages/OverviewPage.h"
+#include "include/ui/pages/ActivityPage.h"
+#include "include/ui/pages/RulesPage.h"
+#include "include/ui/pages/MorePage.h"
+
 #include "3rdparty/qrcodegen.hpp"
 #include "3rdparty/qv2ray/v2/ui/LogHighlighter.hpp"
 #include "3rdparty/QrDecoder.h"
@@ -64,6 +76,7 @@
 #include <QMessageBox>
 #include <QDir>
 #include <QFileInfo>
+#include <QStackedWidget>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
 #include <QStyleHints>
 #endif
@@ -660,6 +673,121 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         trayMenu->addMenu(ui->menu_spmode);
     }
     trayMenu->addSeparator();
+
+    // Outbound mode submenu: rule / global / direct. Title shows current
+    // mode badge (R/G/D) so the active mode is visible without expanding.
+    // Changing the mode persists the setting, notifies the UI, and restarts
+    // the running profile so generate.cpp rebuilds route["final"].
+    auto* outboundModeMenu = new QMenu(tr("Outbound Mode"), trayMenu);
+    trayMenu->addMenu(outboundModeMenu);
+    auto* outboundRuleAct   = outboundModeMenu->addAction(tr("Rule"));
+    auto* outboundGlobalAct = outboundModeMenu->addAction(tr("Global"));
+    auto* outboundDirectAct = outboundModeMenu->addAction(tr("Direct"));
+    for (auto* a : {outboundRuleAct, outboundGlobalAct, outboundDirectAct}) a->setCheckable(true);
+    auto refreshOutboundMode = [=, this]() {
+        const QString m = Configs::dataManager->settingsRepo->routing_mode;
+        outboundRuleAct->setChecked(m == "rule");
+        outboundGlobalAct->setChecked(m == "global");
+        outboundDirectAct->setChecked(m == "direct");
+        const QString badge = m == "global" ? "G" : (m == "direct" ? "D" : "R");
+        outboundModeMenu->setTitle(tr("Outbound Mode") + " [" + badge + "]");
+    };
+    refreshOutboundMode();
+    auto applyOutboundMode = [=, this](const QString& mode) {
+        if (Configs::dataManager->settingsRepo->routing_mode == mode) return;
+        Configs::dataManager->settingsRepo->routing_mode = mode;
+        Configs::dataManager->settingsRepo->Save();
+        refreshOutboundMode();
+        emit outbound_mode_changed(mode);
+        if (Configs::dataManager->settingsRepo->started_id >= 0)
+            profile_start(Configs::dataManager->settingsRepo->started_id);
+    };
+    connect(outboundRuleAct,   &QAction::triggered, this, [=]() { applyOutboundMode("rule"); });
+    connect(outboundGlobalAct, &QAction::triggered, this, [=]() { applyOutboundMode("global"); });
+    connect(outboundDirectAct, &QAction::triggered, this, [=]() { applyOutboundMode("direct"); });
+    connect(outboundModeMenu, &QMenu::aboutToShow, this, refreshOutboundMode);
+    trayMenu->addSeparator();
+
+    // Switch Config submenu: one nested menu per group, containing that group's
+    // profiles. Profiles are checkable; the currently-running profile is
+    // checked. Re-populated each time the submenu is about to show so it
+    // reflects any group/profile edits made in-app.
+    auto* switchConfigMenu = new QMenu(tr("Switch Config"), trayMenu);
+    trayMenu->addMenu(switchConfigMenu);
+    connect(switchConfigMenu, &QMenu::aboutToShow, this, [=, this]() {
+        switchConfigMenu->clear();
+        auto groupIds = Configs::dataManager->groupsRepo->GetGroupsTabOrder();
+        for (auto gid : groupIds) {
+            auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+            if (!group) continue;
+            auto* groupMenu = new QMenu(group->name, switchConfigMenu);
+            auto profileIds = group->Profiles();
+            auto idName = Configs::dataManager->profilesRepo->GetProfileIDNameMappedBatch(profileIds);
+            for (const auto& [pid, pname] : idName) {
+                auto* act = groupMenu->addAction(pname);
+                act->setCheckable(true);
+                act->setChecked(running && running->id == pid);
+                connect(act, &QAction::triggered, this, [=, this]() { profile_start(pid); });
+            }
+            if (groupMenu->isEmpty()) {
+                auto* empty = groupMenu->addAction(tr("(empty)"));
+                empty->setEnabled(false);
+            }
+            switchConfigMenu->addMenu(groupMenu);
+        }
+        if (groupIds.isEmpty()) {
+            auto* empty = switchConfigMenu->addAction(tr("(no groups)"));
+            empty->setEnabled(false);
+        }
+    });
+
+    // Top Processes section: live B/s per process, refreshed on every
+    // connections_summary tick. Re-uses a single QMenu and rebuilds its
+    // actions each tick — cheap (≤5 actions) and avoids stale entries when
+    // a process disappears. Header is a disabled action acting as a label.
+    trayMenu->addSeparator();
+    auto* topProcsHeader = trayMenu->addAction(tr("Top Processes"));
+    topProcsHeader->setEnabled(false);
+    auto* topProcsAnchor = trayMenu->addSeparator();
+    QList<QAction*>* topProcsActions = new QList<QAction*>();
+    connect(this, &MainWindow::connections_summary, this,
+        [this, trayMenu, topProcsAnchor, topProcsActions](const QList<QPair<QString, qint64>>& top) {
+            for (QAction* a : *topProcsActions) {
+                trayMenu->removeAction(a);
+                a->deleteLater();
+            }
+            topProcsActions->clear();
+            if (top.isEmpty()) {
+                auto* empty = new QAction(tr("(idle)"), trayMenu);
+                empty->setEnabled(false);
+                trayMenu->insertAction(topProcsAnchor, empty);
+                topProcsActions->append(empty);
+                return;
+            }
+            for (const auto& [name, rate] : top) {
+                auto* a = new QAction(QString("%1   %2/s").arg(name, ReadableSize(rate)), trayMenu);
+                a->setEnabled(false);
+                trayMenu->insertAction(topProcsAnchor, a);
+                topProcsActions->append(a);
+            }
+        });
+
+    // Copy Terminal Proxy: writes shell-friendly proxy env exports to the
+    // clipboard. Uses the configured mixed (SOCKS+HTTP) inbound port.
+    auto* copyTerminalAction = trayMenu->addAction(tr("Copy Terminal Proxy Command"));
+    connect(copyTerminalAction, &QAction::triggered, this, [this]() {
+        const int port = Configs::dataManager->settingsRepo->inbound_socks_port;
+        const QString cmd = QStringLiteral(
+            "export http_proxy=http://127.0.0.1:%1; "
+            "export https_proxy=http://127.0.0.1:%1; "
+            "export all_proxy=socks5://127.0.0.1:%1"
+        ).arg(port);
+        QGuiApplication::clipboard()->setText(cmd);
+        if (tray) tray->showMessage(tr("Throne"), tr("Terminal proxy command copied to clipboard"),
+                                     QSystemTrayIcon::Information, 1500);
+    });
+
+    trayMenu->addSeparator();
     trayMenu->addAction(ui->actionRestart_Proxy);
     trayMenu->addAction(ui->actionRestart_Program);
     trayMenu->addAction(ui->menu_exit);
@@ -1037,9 +1165,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(TM_auto_update_subsctiption, &QTimer::timeout, this, [&] { UI_update_all_groups(true); });
     TM_auto_update_subsctiption_Reset_Minute(Configs::dataManager->settingsRepo->sub_auto_update);
 
-    if (!Configs::dataManager->settingsRepo->flag_tray) show();
-
     ui->data_view->setStyleSheet("background: transparent; border: none;");
+
+    setupShell();
+
+    if (!Configs::dataManager->settingsRepo->flag_tray) show();
 }
 
 void MainWindow::closeEvent(QCloseEvent *event) {
@@ -1163,6 +1293,199 @@ void MainWindow::dropEvent(QDropEvent* event)
 
 MainWindow::~MainWindow() {
     delete ui;
+}
+
+inline bool dialog_is_using = false;
+
+// Programmatically wrap the legacy splitter content into a QStackedWidget
+// driven by a sidebar + top bar. The splitter's children (tabWidget,
+// stats_widget) are reparented into PolicyPage and OverviewPage; the splitter
+// itself is parked in a hidden limbo container so any saved state code keeps
+// working. The hidden checkbox/toolButton widgets also stay alive there so
+// refresh_status() can keep writing to them and the tray menu actions (fed by
+// the hidden menubar) remain intact.
+void MainWindow::setupShell() {
+    using ThroneShell::PageId;
+
+    // 1. Hidden limbo for legacy widgets we still need to reference but never
+    // want to display. Reparenting here guarantees show() calls on these
+    // widgets can't surface them on the new shell.
+    auto* limbo = new QWidget(this);
+    limbo->setObjectName("ThroneLegacyLimbo");
+    limbo->hide();
+    auto* limboLayout = new QVBoxLayout(limbo);
+    limboLayout->setContentsMargins(0, 0, 0, 0);
+    limboLayout->addWidget(ui->toolButton_program);
+    limboLayout->addWidget(ui->toolButton_preferences);
+    limboLayout->addWidget(ui->toolButton_server);
+    limboLayout->addWidget(ui->toolButton_routing);
+    limboLayout->addWidget(ui->toolButton_update);
+    limboLayout->addWidget(ui->checkBox_VPN);
+    limboLayout->addWidget(ui->checkBox_SystemProxy);
+    limboLayout->addWidget(ui->system_dns);
+    limboLayout->addWidget(ui->data_view);
+    limboLayout->addWidget(ui->splitter);
+
+    // 2. Build pages from the splitter's children. tabWidget hosts the group
+    // profile tabs (Policy); stats_widget hosts Logs/Connections/Traffic
+    // (Overview). Reparenting via the page's layout->addWidget transfers
+    // ownership safely.
+    auto* policyPage = new PolicyPage(ui->tabWidget, this);
+    auto* overviewPage = new OverviewPage(ui->stats_widget, this);
+
+    connect(policyPage->manageGroupsButton(), &QPushButton::clicked, this,
+            &MainWindow::on_menu_manage_groups_triggered);
+    connect(policyPage->updateSubscriptionButton(), &QPushButton::clicked, this,
+            &MainWindow::on_menu_update_subscription_triggered);
+    connect(policyPage, &PolicyPage::routingModeChanged, this,
+            [this](const QString& mode) { emit outbound_mode_changed(mode); });
+    connect(policyPage, &PolicyPage::requestAddSubscription, this, [this]() {
+        auto ent = Configs::dataManager->groupsRepo->NewGroup();
+        auto dialog = new DialogEditGroup(ent, this);
+        int ret = dialog->exec();
+        dialog->deleteLater();
+        if (ret == QDialog::Accepted) {
+            Configs::dataManager->groupsRepo->AddGroup(ent);
+            MW_dialog_message(Dialog_DialogManageGroups, "refresh-1");
+        }
+    });
+    connect(policyPage, &PolicyPage::requestAddFromClipboard, this,
+            &MainWindow::on_menu_add_from_clipboard_triggered);
+    connect(policyPage, &PolicyPage::requestAddManualProfile, this,
+            &MainWindow::on_menu_add_from_input_triggered);
+    connect(policyPage, &PolicyPage::requestTestLatency, this,
+            [this](int pid) { urltest_current_group({pid}); });
+
+    auto* rulesPage = new RulesPage(this);
+    auto* morePage = new MorePage(this);
+    connect(morePage, &MorePage::requestBasicSettings, this,
+            &MainWindow::on_menu_basic_settings_triggered);
+    connect(morePage, &MorePage::requestAppearanceSettings, this, [this]() {
+        if (dialog_is_using) return;
+        dialog_is_using = true;
+        auto dialog = new DialogBasicSettings(this, 2); // Style tab
+        connect(dialog, &QDialog::finished, this, [=,this] {
+            dialog->deleteLater();
+            dialog_is_using = false;
+        });
+        dialog->show();
+    });
+    connect(morePage, &MorePage::requestRoutingSettings, this,
+            &MainWindow::on_menu_routing_settings_triggered);
+    connect(morePage, &MorePage::requestDnsSettings, this, [this]() {
+        if (dialog_is_using) return;
+        dialog_is_using = true;
+        auto dialog = new DialogManageRoutes(this, 3); // DNS tab
+        connect(dialog, &QDialog::finished, this, [=,this] {
+            dialog->deleteLater();
+            dialog_is_using = false;
+        });
+        dialog->show();
+    });
+    connect(morePage, &MorePage::requestManageGroups, this,
+            &MainWindow::on_menu_manage_groups_triggered);
+    connect(morePage, &MorePage::requestCheckUpdate, this, &MainWindow::CheckUpdate);
+
+    // 3. Status row (running profile, inbound, traffic speed) goes global at
+    // the bottom of the shell so it stays visible across all pages.
+    QWidget* statusRow = new QWidget(this);
+    auto* statusLayout = new QHBoxLayout(statusRow);
+    statusLayout->setContentsMargins(12, 4, 12, 6);
+    statusLayout->setSpacing(12);
+    statusLayout->addWidget(ui->label_running);
+    statusLayout->addWidget(ui->label_inbound);
+    statusLayout->addWidget(ui->label_speed);
+
+    // 4. Build the new shell widgets.
+    m_sideBar = new SideBar(this);
+    m_topBar = new TopBar(this);
+    m_pageStack = new QStackedWidget(this);
+
+    auto setPage = [this](PageId id, QWidget* w) {
+        m_pageStack->insertWidget(static_cast<int>(id), w);
+    };
+
+    m_activityPage = new ActivityPage(this);
+
+    setPage(PageId::Activity, m_activityPage);
+    setPage(PageId::Overview, overviewPage);
+    setPage(PageId::Processes, new PlaceholderPage(tr("Processes"), this));
+    setPage(PageId::Devices, new PlaceholderPage(tr("Devices"), this));
+    setPage(PageId::Policy, policyPage);
+    setPage(PageId::Rules, rulesPage);
+    setPage(PageId::HttpCapture, new PlaceholderPage(tr("HTTP Capture"), this));
+    setPage(PageId::HttpDecrypt, new PlaceholderPage(tr("HTTP Decrypt"), this));
+    setPage(PageId::HttpRewrite, new PlaceholderPage(tr("HTTP Rewrite"), this));
+    setPage(PageId::More, morePage);
+    setPage(PageId::Panel, new PlaceholderPage(tr("Panel"), this));
+
+    auto* rightSide = new QWidget(this);
+    auto* rightLayout = new QVBoxLayout(rightSide);
+    rightLayout->setContentsMargins(0, 0, 0, 0);
+    rightLayout->setSpacing(0);
+    rightLayout->addWidget(m_topBar);
+    rightLayout->addWidget(m_pageStack, 1);
+    rightLayout->addWidget(statusRow, 0);
+
+    auto* shell = new QWidget(this);
+    auto* shellLayout = new QHBoxLayout(shell);
+    shellLayout->setContentsMargins(0, 0, 0, 0);
+    shellLayout->setSpacing(0);
+    shellLayout->addWidget(m_sideBar);
+    shellLayout->addWidget(rightSide, 1);
+
+    // 5. Replace centralwidget's verticalLayout_3 with our HBox shell.
+    delete ui->centralwidget->layout();
+    auto* rootLayout = new QVBoxLayout(ui->centralwidget);
+    rootLayout->setContentsMargins(0, 0, 0, 0);
+    rootLayout->setSpacing(0);
+    rootLayout->addWidget(shell);
+
+    // 6. Default to Policy so the user lands on the proxy list on first launch.
+    m_pageStack->setCurrentIndex(static_cast<int>(PageId::Policy));
+    m_sideBar->setCurrentPage(PageId::Policy);
+
+    // Restore last selected page if valid.
+    int restoredId = Configs::dataManager->settingsRepo->last_page_id;
+    if (restoredId >= 0 && restoredId < static_cast<int>(PageId::_Count)) {
+        m_pageStack->setCurrentIndex(restoredId);
+        m_sideBar->setCurrentPage(static_cast<PageId>(restoredId));
+    }
+
+    connect(m_sideBar, &SideBar::pageChanged, this, [this](PageId id) {
+        m_pageStack->setCurrentIndex(static_cast<int>(id));
+        Configs::dataManager->settingsRepo->last_page_id = static_cast<int>(id);
+    });
+
+    // 7. Wire the pill toggles to the existing spmode handlers. The hidden
+    // checkBox_* widgets receive programmatic setChecked() from refresh_status
+    // and emit toggled() back to keep the pills in sync, so this is a
+    // bidirectional mirror without changing any other code paths.
+    auto* pillVpn = m_topBar->vpnToggle();
+    auto* pillSp = m_topBar->systemProxyToggle();
+
+    pillVpn->setChecked(Configs::dataManager->settingsRepo->spmode_vpn);
+    pillSp->setChecked(Configs::dataManager->settingsRepo->spmode_system_proxy);
+
+    connect(pillVpn, &QPushButton::clicked, this, [this](bool checked) {
+        set_spmode_vpn(checked);
+    });
+    connect(pillSp, &QPushButton::clicked, this, [this](bool checked) {
+        set_spmode_system_proxy(checked);
+    });
+    connect(ui->checkBox_VPN, &QCheckBox::toggled, pillVpn, &QPushButton::setChecked);
+    connect(ui->checkBox_SystemProxy, &QCheckBox::toggled, pillSp, &QPushButton::setChecked);
+
+    // 8. Wire Activity dashboard signals.
+    connect(this, &MainWindow::traffic_tick, m_activityPage, &ActivityPage::onTrafficTick);
+    connect(this, &MainWindow::connections_count_changed, m_activityPage, &ActivityPage::onConnectionCountChanged);
+    connect(this, &MainWindow::running_profile_changed, m_activityPage, &ActivityPage::onRunningProfileChanged);
+    connect(this, &MainWindow::outbound_mode_changed, m_activityPage, &ActivityPage::onOutboundModeChanged);
+    connect(this, &MainWindow::outbound_mode_changed, policyPage, &PolicyPage::syncRoutingMode);
+    connect(this, &MainWindow::external_ip_changed, m_activityPage, &ActivityPage::onExternalIpChanged);
+    // Seed the card with current outbound mode so it reflects persisted state
+    // on startup rather than the default placeholder.
+    m_activityPage->onOutboundModeChanged(Configs::dataManager->settingsRepo->routing_mode);
 }
 
 // Group tab manage
@@ -1363,8 +1686,6 @@ void MainWindow::dialog_message_impl(const QString &sender, const QString &info)
 
 // top bar & tray menu
 
-inline bool dialog_is_using = false;
-
 #define USE_DIALOG(a)                               \
     if (dialog_is_using) return;                    \
     dialog_is_using = true;                         \
@@ -1386,7 +1707,7 @@ void MainWindow::on_menu_manage_groups_triggered() {
 void MainWindow::on_menu_routing_settings_triggered() {
     if (dialog_is_using) return;
     dialog_is_using = true;
-    auto dialog = new DialogManageRoutes(this);
+    auto dialog = new DialogManageRoutes(this, -1);
     connect(dialog, &QDialog::finished, this, [=,this] {
         dialog->deleteLater();
         dialog_is_using = false;
@@ -1753,6 +2074,14 @@ void MainWindow::UpdateConnectionList(const QMap<QString, Stats::ConnectionMetad
     }
     ui->connections->setUpdatesEnabled(true);
     connectionListMu.unlock();
+    emit connections_count_changed(ui->connections->rowCount());
+    {
+        QList<Stats::ConnectionMetadata> snap;
+        snap.reserve(toUpdate.size() + toAdd.size());
+        for (const auto& c : toUpdate) snap.append(c);
+        for (const auto& c : toAdd)    snap.append(c);
+        emitConnectionsSummary(snap);
+    }
 }
 
 void MainWindow::UpdateConnectionListWithRecreate(const QList<Stats::ConnectionMetadata>& connections)
@@ -1798,6 +2127,39 @@ void MainWindow::UpdateConnectionListWithRecreate(const QList<Stats::ConnectionM
     }
     ui->connections->setUpdatesEnabled(true);
     connectionListMu.unlock();
+    emit connections_count_changed(ui->connections->rowCount());
+    emitConnectionsSummary(connections);
+}
+
+void MainWindow::emitConnectionsSummary(const QList<Stats::ConnectionMetadata>& snapshot) {
+    // Aggregate current cumulative bytes per process. Then derive a B/s delta
+    // against the previous snapshot. New processes (not in m_prevProcBytes) are
+    // skipped this tick — they'll have a meaningful baseline next tick. Total
+    // bytes can decrease if a connection closed; treat negatives as 0.
+    QHash<QString, qint64> curr;
+    curr.reserve(snapshot.size());
+    for (const auto& c : snapshot) {
+        if (c.process.isEmpty()) continue;
+        curr[c.process] += c.upload + c.download;
+    }
+
+    QList<QPair<QString, qint64>> rates;
+    rates.reserve(curr.size());
+    for (auto it = curr.constBegin(); it != curr.constEnd(); ++it) {
+        const qint64 prev = m_prevProcBytes.value(it.key(), -1);
+        if (prev < 0) continue;
+        const qint64 delta = it.value() - prev;
+        rates.append({it.key(), delta > 0 ? delta : 0});
+    }
+
+    std::sort(rates.begin(), rates.end(), [](const auto& a, const auto& b) {
+        return a.second > b.second;
+    });
+    constexpr int kTopN = 5;
+    if (rates.size() > kTopN) rates = rates.mid(0, kTopN);
+
+    m_prevProcBytes = std::move(curr);
+    emit connections_summary(rates);
 }
 
 void MainWindow::updateLogFilterFields() {
@@ -1962,6 +2324,7 @@ void MainWindow::update_traffic_graph(int proxyDl, int proxyUp, int directDl, in
 
         speedChartWidget->AddPointData(pointData);
     }
+    emit traffic_tick(proxyDl, proxyUp, directDl, directUp);
 }
 
 // table显示

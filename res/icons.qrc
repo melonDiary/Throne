@@ -1,0 +1,15 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file>icons/sidebar/activity.svg</file>
+    <file>icons/sidebar/overview.svg</file>
+    <file>icons/sidebar/processes.svg</file>
+    <file>icons/sidebar/devices.svg</file>
+    <file>icons/sidebar/policy.svg</file>
+    <file>icons/sidebar/rules.svg</file>
+    <file>icons/sidebar/capture.svg</file>
+    <file>icons/sidebar/decrypt.svg</file>
+    <file>icons/sidebar/rewrite.svg</file>
+    <file>icons/sidebar/more.svg</file>
+    <file>icons/sidebar/panel.svg</file>
+  </qresource>
+</RCC>

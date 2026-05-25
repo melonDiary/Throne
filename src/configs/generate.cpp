@@ -9,9 +9,13 @@
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
+#include "include/database/PolicyGroupsRepo.h"
+#include "include/database/ImportedRulesRepo.h"
 
 
 #include "include/database/entities/Profile.h"
+#include "include/database/entities/PolicyGroup.h"
+#include "include/database/entities/ImportedRule.h"
 #include "include/sys/linux/systemChecks.h"
 
 namespace Configs {
@@ -128,6 +132,10 @@ namespace Configs {
         preReqs->routingDeps->defaultOutboundID = routeChain->defaultOutboundID;
         preReqs->routingDeps->outboundMap[-1] = "proxy";
         preReqs->routingDeps->outboundMap[-2] = "direct";
+        for (const auto& pg : Configs::dataManager->policyGroupsRepo->GetAllPolicyGroups()) {
+            if (!pg) continue;
+            preReqs->routingDeps->outboundMap[-1000 - pg->id] = "pg-" + Int2String(pg->id);
+        }
         int suffix = 0;
         auto isCustomFullConfig = [](const std::shared_ptr<Profile>& p) {
             return p->type == "custom" && p->Custom() != nullptr && p->Custom()->type == Custom::CustomFullConfig;
@@ -1085,6 +1093,63 @@ namespace Configs {
         }
         ctx->buildConfigResult->coreConfig["inbounds"] = inboundArr;
 
+        // Emit imported policy-group selectors. Each member profile is emitted
+        // as a regular outbound with tag `pgm-{id}` so the selector can name it.
+        // Skips heavyweight profile types (extra core, full-config, chain).
+        {
+            auto allPolicyGroups = Configs::dataManager->policyGroupsRepo->GetAllPolicyGroups();
+            QSet<int> emittedProfileIDs;
+            auto isCustomFullConfig = [](const std::shared_ptr<Profile>& p) {
+                return p->type == "custom" && p->Custom() != nullptr && p->Custom()->type == Custom::CustomFullConfig;
+            };
+            for (const auto& pg : allPolicyGroups) {
+                for (const auto& m : pg->members) {
+                    if (m.kind != PolicyMember::Profile) continue;
+                    if (emittedProfileIDs.contains(m.id)) continue;
+                    auto memberEnt = Configs::dataManager->profilesRepo->GetProfile(m.id);
+                    if (memberEnt == nullptr || memberEnt->outbound == nullptr) continue;
+                    if (memberEnt->outbound->IsExtraCore() || memberEnt->outbound->IsXrayFullConfig()) continue;
+                    if (memberEnt->type == "chain") continue;
+                    if (isCustomFullConfig(memberEnt)) continue;
+                    if (memberEnt->outbound->IsXray()) continue; // selectors only support sing-box outbounds
+                    auto [object, error] = memberEnt->outbound->Build();
+                    if (!error.isEmpty()) continue;
+                    object["tag"] = "pgm-" + Int2String(m.id);
+                    if (memberEnt->outbound->IsEndpoint()) {
+                        ctx->endpoints.append(object);
+                    } else {
+                        ctx->outbounds.append(object);
+                    }
+                    emittedProfileIDs.insert(m.id);
+                }
+            }
+            for (const auto& pg : allPolicyGroups) {
+                QJsonArray memberTags;
+                for (const auto& m : pg->members) {
+                    if (m.kind == PolicyMember::Profile) {
+                        if (emittedProfileIDs.contains(m.id)) memberTags.append("pgm-" + Int2String(m.id));
+                    } else if (m.kind == PolicyMember::Group) {
+                        memberTags.append("pg-" + Int2String(m.id));
+                    }
+                }
+                if (memberTags.isEmpty()) continue;
+                QJsonObject selector;
+                selector["tag"] = "pg-" + Int2String(pg->id);
+                if (pg->type == "url-test" || pg->type == "smart") {
+                    selector["type"] = "urltest";
+                    if (!pg->test_url.isEmpty()) selector["url"] = pg->test_url;
+                    if (pg->test_interval > 0) selector["interval"] = QString("%1s").arg(pg->test_interval);
+                } else {
+                    selector["type"] = "selector";
+                    if (pg->selected_member_idx >= 0 && pg->selected_member_idx < memberTags.size()) {
+                        selector["default"] = memberTags[pg->selected_member_idx].toString();
+                    }
+                }
+                selector["outbounds"] = memberTags;
+                ctx->outbounds.append(selector);
+            }
+        }
+
         // Add the direct outbound
         ctx->outbounds.append(QJsonObject{
         {"type", "direct"},
@@ -1144,7 +1209,71 @@ namespace Configs {
         }
 
         // rules
-        auto routeRules = routeChain->get_route_rules(false, routeDeps->outboundMap);
+        const QString routingMode = Configs::dataManager->settingsRepo->routing_mode;
+        const bool overrideMode = (routingMode == "global" || routingMode == "direct");
+        auto routeRules = overrideMode
+            ? QJsonArray()
+            : routeChain->get_route_rules(false, routeDeps->outboundMap);
+
+        // Append imported Clash-style rules (from subscriptions) after user rules.
+        // Only in "rule" mode; in global/direct the user-chosen override wins.
+        if (!overrideMode && !ctx->forTest) {
+            QMap<QString, QString> policyNameToTag;
+            auto allPGs = Configs::dataManager->policyGroupsRepo->GetAllPolicyGroups();
+            for (const auto& pg : allPGs) policyNameToTag.insert(pg->name, "pg-" + Int2String(pg->id));
+            auto allImported = Configs::dataManager->importedRulesRepo->GetAll();
+            for (const auto& r : allImported) {
+                if (!r->enabled) continue;
+                auto type = r->raw_type.toUpper();
+                if (type.isEmpty()) continue;
+                QJsonObject rule;
+
+                // Resolve policy → action/outbound.
+                auto policy = r->policy_name;
+                auto upPolicy = policy.toUpper();
+                if (upPolicy == "REJECT" || upPolicy == "REJECT-DROP") {
+                    rule["action"] = "reject";
+                } else {
+                    rule["action"] = "route";
+                    if (upPolicy == "DIRECT") rule["outbound"] = "direct";
+                    else if (upPolicy == "PROXY" || upPolicy == "GLOBAL") rule["outbound"] = "proxy";
+                    else if (policyNameToTag.contains(policy)) rule["outbound"] = policyNameToTag.value(policy);
+                    else {
+                        MW_show_log("Imported rule policy not found, downgrading to direct: " + policy);
+                        rule["outbound"] = "direct";
+                    }
+                }
+
+                // Map type → sing-box condition field.
+                const auto& v = r->raw_value;
+                bool emitRule = true;
+                if (type == "DOMAIN") rule["domain"] = QJsonArray{v};
+                else if (type == "DOMAIN-SUFFIX") rule["domain_suffix"] = QJsonArray{v};
+                else if (type == "DOMAIN-KEYWORD") rule["domain_keyword"] = QJsonArray{v};
+                else if (type == "DOMAIN-REGEX") rule["domain_regex"] = QJsonArray{v};
+                else if (type == "IP-CIDR" || type == "IP-CIDR6") rule["ip_cidr"] = QJsonArray{v};
+                else if (type == "SRC-IP-CIDR") rule["source_ip_cidr"] = QJsonArray{v};
+                else if (type == "DST-PORT" || type == "PORT") rule["port"] = QJsonArray{v.toInt()};
+                else if (type == "SRC-PORT") rule["source_port"] = QJsonArray{v.toInt()};
+                else if (type == "PROCESS-NAME") rule["process_name"] = QJsonArray{v};
+                else if (type == "PROCESS-PATH") rule["process_path"] = QJsonArray{v};
+                else if (type == "NETWORK") rule["network"] = QJsonArray{v.toLower()};
+                else if (type == "MATCH") {
+                    // sing-box has no per-rule match-all. The closest equivalent
+                    // is `route.final`, which our routing profile controls.
+                    // Skip with a log so the user knows it's a no-op.
+                    MW_show_log("Imported MATCH rule has no sing-box equivalent (use route profile default), skipping");
+                    emitRule = false;
+                }
+                else {
+                    // GEOIP / GEOSITE / RULE-SET / etc. need ruleset wiring.
+                    MW_show_log("Imported rule type not supported, skipping: " + r->raw_type);
+                    emitRule = false;
+                }
+                if (emitRule) routeRules.append(rule);
+            }
+        }
+
         routeRules.prepend(QJsonObject{
             {"action", "route"},
             {"process_path", FindCoreRealPath()},
@@ -1216,7 +1345,13 @@ namespace Configs {
         QJsonObject route;
         route["rules"] = routeRules;
         route["rule_set"] = ruleSetArray;
-        route["final"] = outboundIDToString(routeChain->defaultOutboundID);
+        if (routingMode == "global") {
+            route["final"] = "proxy";
+        } else if (routingMode == "direct") {
+            route["final"] = "direct";
+        } else {
+            route["final"] = outboundIDToString(routeChain->defaultOutboundID);
+        }
         if (Configs::dataManager->settingsRepo->enable_stats)  route["find_process"] = true;
         route["default_domain_resolver"] = QJsonObject{
                                 {"server", "dns-direct"},

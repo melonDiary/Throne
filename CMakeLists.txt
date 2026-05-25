@@ -106,6 +106,46 @@ set(PROJECT_SOURCES
         src/ui/setting/ThemeManager.cpp
         src/ui/setting/Icon.cpp
 
+        include/ui/shell/PageId.h
+        include/ui/shell/PillToggle.h
+        src/ui/shell/PillToggle.cpp
+        include/ui/shell/SideBar.h
+        src/ui/shell/SideBar.cpp
+        include/ui/shell/TopBar.h
+        src/ui/shell/TopBar.cpp
+        include/ui/pages/PlaceholderPage.h
+        src/ui/pages/PlaceholderPage.cpp
+        include/ui/pages/LegacyShimPage.h
+        src/ui/pages/LegacyShimPage.cpp
+        include/ui/pages/PolicyPage.h
+        src/ui/pages/PolicyPage.cpp
+        include/ui/pages/RulesPage.h
+        src/ui/pages/RulesPage.cpp
+        include/ui/pages/MorePage.h
+        src/ui/pages/MorePage.cpp
+        include/ui/pages/OverviewPage.h
+        src/ui/pages/OverviewPage.cpp
+        include/ui/pages/ActivityPage.h
+        src/ui/pages/ActivityPage.cpp
+        include/ui/cards/Card.h
+        src/ui/cards/Card.cpp
+        include/ui/cards/MetricCard.h
+        src/ui/cards/MetricCard.cpp
+        include/ui/cards/NetworkInfoCard.h
+        src/ui/cards/NetworkInfoCard.cpp
+        include/ui/cards/PolicyGroupCard.h
+        src/ui/cards/PolicyGroupCard.cpp
+        include/ui/cards/ProxyCard.h
+        src/ui/cards/ProxyCard.cpp
+        include/ui/cards/AddCard.h
+        src/ui/cards/AddCard.cpp
+        include/ui/cards/IconTile.h
+        src/ui/cards/IconTile.cpp
+        include/ui/widgets/Sparkline.h
+        src/ui/widgets/Sparkline.cpp
+        include/ui/widgets/FlowLayout.h
+        src/ui/widgets/FlowLayout.cpp
+
         src/ui/mainwindow_rpc.cpp
         src/ui/mainwindow.cpp
         include/ui/mainwindow.h
@@ -126,6 +166,9 @@ set(PROJECT_SOURCES
         include/ui/group/dialog_edit_group.h
         src/ui/group/dialog_edit_group.cpp
         include/ui/group/dialog_edit_group.ui
+
+        include/ui/dialog/dialog_edit_policy_group.h
+        src/ui/dialog/dialog_edit_policy_group.cpp
 
         include/ui/profile/edit_chain.h
         src/ui/profile/edit_chain.cpp
@@ -218,6 +261,7 @@ set(PROJECT_SOURCES
         res/Throne.qrc
         ${QV2RAY_RC}
         res/darkstyle.qrc
+        res/icons.qrc
         src/ui/profile/edit_ssh.cpp
         include/ui/profile/edit_ssh.h
         include/ui/profile/edit_ssh.ui
@@ -320,12 +364,16 @@ set(PROJECT_SOURCES
         include/database/ProfilesRepo.h
         include/database/GroupsRepo.h
         include/database/RoutesRepo.h
+        include/database/PolicyGroupsRepo.h
+        include/database/ImportedRulesRepo.h
         include/database/SettingsRepo.h
 
         include/database/entities/Profile.h
         include/database/entities/Group.h
         include/database/entities/RouteProfile.h
         include/database/entities/RouteRule.h
+        include/database/entities/PolicyGroup.h
+        include/database/entities/ImportedRule.h
 
         src/database/entities/Profile.cpp
         src/database/entities/Group.cpp
@@ -335,6 +383,8 @@ set(PROJECT_SOURCES
         src/database/ProfilesRepo.cpp
         src/database/GroupsRepo.cpp
         src/database/RoutesRepo.cpp
+        src/database/PolicyGroupsRepo.cpp
+        src/database/ImportedRulesRepo.cpp
 
         include/database/DatabaseManager.h
         src/database/DatabaseManager.cpp

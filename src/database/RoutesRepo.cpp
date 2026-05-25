@@ -61,6 +61,7 @@ namespace Configs {
                 strategy TEXT,
                 wifi_ssid_json TEXT,
                 wifi_bssid_json TEXT,
+                enabled INTEGER NOT NULL DEFAULT 1,
                 PRIMARY KEY (route_profile_id, rule_order),
                 FOREIGN KEY(route_profile_id) REFERENCES route_profiles(id) ON DELETE CASCADE
             )
@@ -69,6 +70,8 @@ namespace Configs {
             db.exec("ALTER TABLE route_rules ADD COLUMN wifi_ssid_json TEXT");
         if (!routeRulesColumnExists("wifi_bssid_json"))
             db.exec("ALTER TABLE route_rules ADD COLUMN wifi_bssid_json TEXT");
+        if (!routeRulesColumnExists("enabled"))
+            db.exec("ALTER TABLE route_rules ADD COLUMN enabled INTEGER NOT NULL DEFAULT 1");
     }
 
     bool RoutesRepo::routeRulesColumnExists(const char* columnName) const {
@@ -117,7 +120,8 @@ namespace Configs {
         json["sniffers"] = QListStr2QJsonArray(rule->sniffers);
         json["sniffOverrideDest"] = rule->sniffOverrideDest;
         json["strategy"] = rule->strategy;
-        
+        json["enabled"] = rule->enabled;
+
         return json;
     }
 
@@ -158,7 +162,8 @@ namespace Configs {
         rule->sniffers = QJsonArray2QListString(json["sniffers"].toArray());
         rule->sniffOverrideDest = json["sniffOverrideDest"].toBool();
         rule->strategy = json["strategy"].toString();
-        
+        rule->enabled = json.contains("enabled") ? json["enabled"].toBool(true) : true;
+
         return rule;
     }
 
@@ -273,7 +278,7 @@ namespace Configs {
             QString wifiBssidJson = QString::fromUtf8(QJsonDocument(wifiBssidArray).toJson(QJsonDocument::Compact));
             
             db.exec(R"(
-                INSERT INTO route_rules 
+                INSERT INTO route_rules
                 (route_profile_id, rule_order, name, type, ip_version, network, protocol,
                  inbound_json, domain_json, domain_suffix_json, domain_keyword_json, domain_regex_json,
                  source_ip_cidr_json, source_ip_is_private, ip_cidr_json, ip_is_private,
@@ -281,8 +286,8 @@ namespace Configs {
                  process_name_json, process_path_json, process_path_regex_json, rule_set_json,
                  invert, outbound_id, action, reject_method, no_drop,
                  override_address, override_port, sniffers_json, sniff_override_dest, strategy,
-                 wifi_ssid_json, wifi_bssid_json)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 wifi_ssid_json, wifi_bssid_json, enabled)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             )",
                 id,
                 ruleOrder++,
@@ -319,7 +324,8 @@ namespace Configs {
                 rule->sniffOverrideDest ? 1 : 0,
                 rule->strategy.toStdString(),
                 wifiSsidJson.toStdString(),
-                wifiBssidJson.toStdString()
+                wifiBssidJson.toStdString(),
+                rule->enabled ? 1 : 0
             );
         }
     }
@@ -365,6 +371,7 @@ namespace Configs {
         ruleJson["strategy"] = QString::fromStdString(stmt.getColumn(baseCol + 31).getText());
         ruleJson["wifi_ssid"] = parseJsonArray(stmt.getColumn(baseCol + 32).getText());
         ruleJson["wifi_bssid"] = parseJsonArray(stmt.getColumn(baseCol + 33).getText());
+        ruleJson["enabled"] = stmt.getColumn(baseCol + 34).getInt() != 0;
         return ruleJson;
     }
 
@@ -392,7 +399,7 @@ namespace Configs {
             "process_name_json, process_path_json, process_path_regex_json, rule_set_json, "
             "invert, outbound_id, action, reject_method, no_drop, "
             "override_address, override_port, sniffers_json, sniff_override_dest, strategy, "
-            "wifi_ssid_json, wifi_bssid_json "
+            "wifi_ssid_json, wifi_bssid_json, enabled "
             "FROM route_rules WHERE route_profile_id IN (" + idList.toStdString() + ") ORDER BY route_profile_id, rule_order";
         auto rulesQuery = db.query(sql);
         if (!rulesQuery) return;
@@ -424,7 +431,7 @@ namespace Configs {
                    process_name_json, process_path_json, process_path_regex_json, rule_set_json,
                    invert, outbound_id, action, reject_method, no_drop,
                    override_address, override_port, sniffers_json, sniff_override_dest, strategy,
-                   wifi_ssid_json, wifi_bssid_json
+                   wifi_ssid_json, wifi_bssid_json, enabled
             FROM route_rules WHERE route_profile_id = ? ORDER BY rule_order
         )", id);
         if (rulesQuery) {

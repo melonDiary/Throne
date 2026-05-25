@@ -7,18 +7,26 @@ namespace Configs {
     enum inputType {trufalse, select, text};
 
     enum outboundID {proxyID=-1, directID=-2, blockID=-3};
+    // Policy-group encoding: ids <= -1000 map to policy_group.id (-id - 1000).
+    // E.g. -1000 -> pg 0, -1001 -> pg 1.
     inline QString outboundIDToString(int id)
     {
         if (id == proxyID) return {"proxy"};
         if (id == directID) return {"direct"};
         if (id == blockID) return {"block"};
+        if (id <= -1000) return QString("pg-%1").arg(-id - 1000);
         return {"unknown"};
     }
-    inline outboundID stringToOutboundID(const QString& out)
+    inline int stringToOutboundID(const QString& out)
     {
         if (out == "proxy") return proxyID;
         if (out == "direct") return directID;
         if (out == "block") return blockID;
+        if (out.startsWith("pg-")) {
+            bool ok = false;
+            int pgId = out.mid(3).toInt(&ok);
+            if (ok) return -1000 - pgId;
+        }
         return proxyID;
     }
 
@@ -102,6 +110,8 @@ namespace Configs {
         QSet<QString> uiVisibleAttributes;
         bool uiAttributeTabsSeeded = false;
         QString uiActiveAttributeTabLabel;
+
+        bool enabled = true;
 
         [[nodiscard]] QJsonObject get_rule_json(bool forView = false, const QString& outboundTag = "");
         static QStringList get_attributes();

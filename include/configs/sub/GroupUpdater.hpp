@@ -1,6 +1,8 @@
 #pragma once
 
 #include <include/database/entities/Profile.h>
+#include <include/database/entities/PolicyGroup.h>
+#include <include/database/entities/ImportedRule.h>
 
 namespace Subscription {
     enum class SingBoxSubType {
@@ -33,6 +35,18 @@ namespace Subscription {
         int gid_add_to = -1;
 
         QList<std::shared_ptr<Configs::Profile>> updated_order;
+
+        // Buckets filled by updateClash; flushed in GroupUpdater::Update after
+        // profiles are persisted (so name→ID resolution sees real IDs).
+        struct PendingProxyGroup {
+            std::string name;
+            std::string type;
+            std::vector<std::string> proxies;
+            std::string url;
+            int interval = 0;
+        };
+        QList<PendingProxyGroup> pending_proxy_groups;
+        QList<std::shared_ptr<Configs::ImportedRule>> pending_imported_rules;
     };
 
     class GroupUpdater : public QObject {

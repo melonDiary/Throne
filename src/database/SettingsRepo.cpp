@@ -85,6 +85,7 @@ namespace Configs {
             {"sniffing_mode",          &sniffing_mode},
             {"ruleset_mirror",         &ruleset_mirror},
             {"core_dns_in_port",       &core_dns_in_port},
+            {"last_page_id",           &last_page_id},
         };
 
         stringMap = {
@@ -135,6 +136,7 @@ namespace Configs {
             {"warp_ep",                    &warp_ep},
             {"inbound_user",               &inbound_user},
             {"inbound_pass",               &inbound_pass},
+            {"routing_mode",               &routing_mode},
         };
 
         stringListMap = {

@@ -713,9 +713,9 @@ For more information, see the document &quot;Configuration/DNS&quot;.</string>
  <connections>
   <connection>
    <sender>buttonBox</sender>
-   <signal>rejected()</signal>
+   <signal>accepted()</signal>
    <receiver>DialogManageRoutes</receiver>
-   <slot>reject()</slot>
+   <slot>accept()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>399</x>
@@ -729,9 +729,9 @@ For more information, see the document &quot;Configuration/DNS&quot;.</string>
   </connection>
   <connection>
    <sender>buttonBox</sender>
-   <signal>accepted()</signal>
+   <signal>rejected()</signal>
    <receiver>DialogManageRoutes</receiver>
-   <slot>accept()</slot>
+   <slot>reject()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>399</x>
