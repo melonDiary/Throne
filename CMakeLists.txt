@@ -113,6 +113,21 @@ set(PROJECT_SOURCES
         src/ui/mainwindow.cpp
         include/ui/mainwindow.h
         include/ui/mainwindow.ui
+
+        include/ui/SidebarWidget.h
+        src/ui/SidebarWidget.cpp
+        include/ui/DashboardPage.h
+        src/ui/DashboardPage.cpp
+        include/ui/OverviewPage.h
+        src/ui/OverviewPage.cpp
+        include/ui/RequestsPage.h
+        src/ui/RequestsPage.cpp
+        include/ui/DNSPage.h
+        src/ui/DNSPage.cpp
+        include/ui/LogsPage.h
+        src/ui/LogsPage.cpp
+        include/ui/SettingsPage.h
+        src/ui/SettingsPage.cpp
         include/ui/utils/DataViewHtmlGenerator.h
         src/ui/utils/DataViewHtmlGenerator.cpp
         include/ui/utils/ProfilesTableModel.h

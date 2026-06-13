@@ -1,4 +1,12 @@
 #include "include/ui/mainwindow.h"
+#include "include/ui/SidebarWidget.h"
+#include "include/ui/DashboardPage.h"
+#include "include/ui/OverviewPage.h"
+#include "include/ui/RequestsPage.h"
+#include "include/ui/DNSPage.h"
+#include "include/ui/LogsPage.h"
+#include "include/ui/SettingsPage.h"
+#include <QHBoxLayout>
 
 #include <QAbstractItemView>
 #include <QMenu>
@@ -588,6 +596,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     // refresh
     this->refresh_groups();
+
+    // Restructure UI to Surge-style sidebar layout
+    setupSurgeLayout();
 
     // Setup Tray
     tray = new QSystemTrayIcon(nullptr);
@@ -1182,7 +1193,7 @@ MainWindow::~MainWindow() {
 
 inline int tabIndex2GroupId(int index) {
     auto tabOrder = Configs::dataManager->groupsRepo->GetGroupsTabOrder();
-    if (tabOrder.length() <= index) return -1;
+    if (index < 0 || tabOrder.length() <= index) return -1;
     return tabOrder[index];
 }
 
@@ -1195,6 +1206,7 @@ inline int groupId2TabIndex(int gid) {
 }
 
 void MainWindow::on_tabWidget_currentChanged(int index) {
+    if (index < 0) return; // no current tab (e.g. transient during tab rebuild)
     if (Configs::dataManager->settingsRepo->refreshing_group_list) return;
     auto gid = tabIndex2GroupId(index);
     if (gid == Configs::dataManager->settingsRepo->current_group) return;
@@ -1820,8 +1832,11 @@ void MainWindow::UpdateConnectionList(const QMap<QString, Stats::ConnectionMetad
 
         row++;
     }
+    int connCount = ui->connections->rowCount();
     ui->connections->setUpdatesEnabled(true);
     connectionListMu.unlock();
+    if (m_dashboardPage) m_dashboardPage->updateConnectionCount(connCount);
+    if (m_requestsPage) m_requestsPage->updateConnectionCount(connCount);
 }
 
 void MainWindow::UpdateConnectionListWithRecreate(const QList<Stats::ConnectionMetadata>& connections)
@@ -1865,8 +1880,11 @@ void MainWindow::UpdateConnectionListWithRecreate(const QList<Stats::ConnectionM
 
         row++;
     }
+    int connCount = ui->connections->rowCount();
     ui->connections->setUpdatesEnabled(true);
     connectionListMu.unlock();
+    if (m_dashboardPage) m_dashboardPage->updateConnectionCount(connCount);
+    if (m_requestsPage) m_requestsPage->updateConnectionCount(connCount);
 }
 
 void MainWindow::updateLogFilterFields() {
@@ -1962,6 +1980,8 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     //
     ui->checkBox_VPN->setChecked(Configs::dataManager->settingsRepo->spmode_vpn);
     ui->checkBox_SystemProxy->setChecked(Configs::dataManager->settingsRepo->spmode_system_proxy);
+    if (m_dashboardPage) m_dashboardPage->updateSpModes(Configs::dataManager->settingsRepo->spmode_system_proxy,
+                                                        Configs::dataManager->settingsRepo->spmode_vpn);
     if (select_mode) {
         ui->label_running->setText(tr("Select") + " *");
         ui->label_running->setToolTip(tr("Select mode, double-click or press Enter to select a profile, press ESC to exit."));
@@ -2018,6 +2038,12 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     }
 
     icon_status = icon_status_new;
+
+    // Mirror running status into the Surge dashboard (Activity page).
+    if (m_dashboardPage) {
+        m_dashboardPage->updateStatus(running ? running->outbound->DisplayName() : QString(),
+                                      running != nullptr);
+    }
 }
 
 void MainWindow::update_traffic_graph(int proxyDl, int proxyUp, int directDl, int directUp)
@@ -2030,6 +2056,19 @@ void MainWindow::update_traffic_graph(int proxyDl, int proxyUp, int directDl, in
         pointData[SpeedWidget::OUTBOUND_DIRECT_DOWN] = directDl;
 
         speedChartWidget->AddPointData(pointData);
+    }
+
+    // Mirror live speeds into the Surge dashboard (Activity page).
+    if (m_dashboardPage) {
+        m_dashboardPage->updateTraffic(proxyDl, proxyUp, directDl, directUp);
+        if (auto *chart = m_dashboardPage->speedChart()) {
+            QMap<SpeedWidget::GraphType, long> pd;
+            pd[SpeedWidget::OUTBOUND_PROXY_UP] = proxyUp;
+            pd[SpeedWidget::OUTBOUND_PROXY_DOWN] = proxyDl;
+            pd[SpeedWidget::OUTBOUND_DIRECT_UP] = directUp;
+            pd[SpeedWidget::OUTBOUND_DIRECT_DOWN] = directDl;
+            chart->AddPointData(pd);
+        }
     }
 }
 
@@ -3328,4 +3367,163 @@ void MainWindow::CheckUpdate() {
             QDesktopServices::openUrl(QUrl(release_url));
         }
     });
+}
+
+void MainWindow::setupSurgeLayout() {
+    // --- Hide old toolbar ---
+    // The toolbar is in horizontalLayout_2 inside verticalLayout_3
+    // Hide all toolbar widgets
+    ui->toolButton_program->hide();
+    ui->toolButton_preferences->hide();
+    ui->toolButton_server->hide();
+    ui->toolButton_routing->hide();
+    ui->toolButton_update->hide();
+    ui->checkBox_VPN->hide();
+    ui->system_dns->hide();
+    ui->checkBox_SystemProxy->hide();
+    if (ui->data_view) ui->data_view->hide();
+
+    // NOTE: do NOT hide horizontalLayout_2->parentWidget(). That layout is nested
+    // directly inside the central widget's verticalLayout_3, so parentWidget() is the
+    // central widget itself — hiding it blanks the entire window. The individual toolbar
+    // buttons above are already hidden, so the (now empty) toolbar row collapses on its own.
+
+    // Hide the old splitter (contains tabWidget + stats_widget)
+    ui->splitter->hide();
+
+    // --- Create new Surge-style layout ---
+    auto *centralLayout = ui->verticalLayout_3;
+    centralLayout->setContentsMargins(0, 0, 0, 0); // let SurgeRoot fill edge-to-edge (no base-theme border)
+
+    auto *surgeLayout = new QHBoxLayout();
+    surgeLayout->setContentsMargins(0, 0, 0, 0);
+    surgeLayout->setSpacing(0);
+
+    // Sidebar
+    m_sidebar = new SidebarWidget(this);
+    surgeLayout->addWidget(m_sidebar);
+
+    // Stacked widget
+    m_stackedWidget = new QStackedWidget(this);
+
+    // --- Page 0: Dashboard (Activity) ---
+    m_dashboardPage = new DashboardPage(this);
+    // Status pills are skins over the hidden toolbar checkboxes: forwarding their click
+    // reuses the full toggle logic (system proxy; TUN elevation via set_spmode_vpn).
+    connect(m_dashboardPage, &DashboardPage::toggleSystemProxy, this, [this] { ui->checkBox_SystemProxy->click(); });
+    connect(m_dashboardPage, &DashboardPage::toggleVpn, this, [this] { ui->checkBox_VPN->click(); });
+    m_stackedWidget->addWidget(m_dashboardPage);
+
+    // --- Page 1: Overview (profiles table) ---
+    // Host the EXISTING ui->tabWidget directly. Every group/tab code path
+    // (refresh_groups, show_group, groupId2TabIndex, the by-name
+    // on_tabWidget_currentChanged auto-connect, tab context menus) keeps
+    // operating on the same widget. Transferring the tabs into a second
+    // QTabWidget desynced those paths and fired currentChanged(-1) during
+    // removeTab(), which asserted in tabIndex2GroupId.
+    m_overviewPage = new OverviewPage(this);
+    m_overviewPage->layout()->addWidget(ui->tabWidget);
+    ui->tabWidget->show();
+    m_stackedWidget->addWidget(m_overviewPage);
+
+    // --- Page 2: Requests (connections) ---
+    m_requestsPage = new RequestsPage(this);
+    // Move existing connections table data to the new requests page
+    // The connections table is created in setupConnectionList()
+    // We'll use the existing ui->connections widget
+    if (ui->connections) {
+        // Reparent connections table to requests page
+        ui->connections->setParent(m_requestsPage);
+        // Replace the requests page's table with the existing one
+        auto *requestsLayout = m_requestsPage->layout();
+        // Remove the requests page's own table and use the existing one
+        auto *oldTable = m_requestsPage->connectionsTable();
+        if (oldTable) {
+            requestsLayout->replaceWidget(oldTable, ui->connections);
+            oldTable->hide();
+            oldTable->deleteLater();
+        }
+    }
+    m_stackedWidget->addWidget(m_requestsPage);
+
+    // --- Page 3: DNS (placeholder) ---
+    m_dnsPage = new DNSPage(this);
+    m_stackedWidget->addWidget(m_dnsPage);
+
+    // --- Page 4: Policy (placeholder) ---
+    auto *policyPage = new QWidget();
+    auto *policyLayout = new QVBoxLayout(policyPage);
+    policyLayout->setContentsMargins(20, 8, 20, 16);
+    auto *policyTitle = new QLabel("Policy");
+    policyTitle->setObjectName("PageTitle");
+    policyLayout->addWidget(policyTitle);
+    auto *policyDesc = new QLabel("Proxy policy management will be available here.");
+    policyDesc->setObjectName("PageDescription");
+    policyLayout->addWidget(policyDesc);
+    policyLayout->addStretch();
+    m_stackedWidget->addWidget(policyPage);
+
+    // --- Page 5: Rule (placeholder) ---
+    auto *rulePage = new QWidget();
+    auto *ruleLayout = new QVBoxLayout(rulePage);
+    ruleLayout->setContentsMargins(20, 8, 20, 16);
+    auto *ruleTitle = new QLabel("Rule");
+    ruleTitle->setObjectName("PageTitle");
+    ruleLayout->addWidget(ruleTitle);
+    auto *ruleDesc = new QLabel("Proxy rule management will be available here.");
+    ruleDesc->setObjectName("PageDescription");
+    ruleLayout->addWidget(ruleDesc);
+    ruleLayout->addStretch();
+    m_stackedWidget->addWidget(rulePage);
+
+    // --- Page 6: Logs ---
+    m_logsPage = new LogsPage(this);
+    // Move the log browser to the logs page
+    if (ui->masterLogBrowser) {
+        ui->masterLogBrowser->setParent(m_logsPage);
+        auto *logsLayout = m_logsPage->layout();
+        auto *oldBrowser = m_logsPage->logBrowser();
+        if (oldBrowser) {
+            logsLayout->replaceWidget(oldBrowser, ui->masterLogBrowser);
+            oldBrowser->hide();
+            oldBrowser->deleteLater();
+        }
+    }
+    m_stackedWidget->addWidget(m_logsPage);
+
+    // --- Page 5: Settings ---
+    m_settingsPage = new SettingsPage(this);
+    m_stackedWidget->addWidget(m_settingsPage);
+
+    // Add sidebar + stacked widget to the layout
+    surgeLayout->addWidget(m_stackedWidget, 1);
+
+    // Wrap the whole new UI in a root container and apply the Surge light stylesheet
+    // LOCALLY on it. A widget-local stylesheet overrides the global theme within this
+    // subtree (even dark themes like qdarkstyle) without affecting the rest of the app.
+    extern QString ReadFileText(const QString &path);
+    auto *surgeRoot = new QWidget(this);
+    surgeRoot->setObjectName("SurgeRoot");
+    surgeRoot->setLayout(surgeLayout);
+    surgeRoot->setStyleSheet(ReadFileText(":/surge.qss"));
+
+    // Insert the surge root into the central widget layout (before the status bar)
+    centralLayout->insertWidget(0, surgeRoot);
+
+    // --- Wire sidebar to stacked widget ---
+    connect(m_sidebar, &SidebarWidget::pageActivated, this, [this](int index) {
+        m_stackedWidget->setCurrentIndex(index);
+        if (index == SidebarWidget::Settings) {
+            m_settingsPage->loadSettings();
+        }
+    });
+
+    // Default to Dashboard
+    m_stackedWidget->setCurrentIndex(SidebarWidget::Dashboard);
+
+    // Prime the dashboard with current status so it reflects initial state instead of "--".
+    m_dashboardPage->updateStatus(running ? running->outbound->DisplayName() : QString(),
+                                  running != nullptr);
+    m_dashboardPage->updateSpModes(Configs::dataManager->settingsRepo->spmode_system_proxy,
+                                   Configs::dataManager->settingsRepo->spmode_vpn);
 }

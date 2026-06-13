@@ -1,0 +1,305 @@
+/* ==========================================================================
+   SURGE-STYLE UI — LIGHT THEME OVERLAY
+   Applied as a widget-LOCAL stylesheet on #SurgeRoot (see setupSurgeLayout), so it
+   fully overrides the base theme within the new sidebar/dashboard subtree — even dark
+   themes like qdarkstyle — while leaving the rest of the app on the selected theme.
+   ========================================================================== */
+
+/* Base reset for the subtree: neutralize the base theme. Generic widgets become
+   transparent (showing the light #SurgeRoot background) with dark text; the specific
+   rules below and the per-card local stylesheets override this where needed. */
+#SurgeRoot {
+  background-color: #f5f5f7;
+}
+QWidget {
+  background-color: transparent;
+  color: #1d1d1f;
+}
+
+/* --- Sidebar --- */
+#SidebarWidget {
+  background-color: #f5f5f7;
+  border-right: 1px solid #d2d2d7;
+}
+
+#SidebarSectionLabel {
+  color: #8e8e93;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#SidebarNavButton {
+  background-color: transparent;
+  color: #1d1d1f;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+
+#SidebarNavButton:hover {
+  background-color: #e8e8ed;
+}
+
+#SidebarNavButton:checked {
+  background-color: #007aff;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* --- Dashboard --- */
+#DashboardPage {
+  background-color: #f5f5f7;
+}
+
+#DashboardScroll {
+  background-color: #f5f5f7;
+}
+
+/* Keep the scroll-area viewport light even under a dark base theme. */
+#DashboardScroll > QWidget {
+  background-color: #f5f5f7;
+}
+
+#SurgeStatusBar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+#EventBadge {
+  background-color: #e8e8ed;
+  color: #8e8e93;
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+#StatusDotGreen {
+  color: #34c759;
+  font-size: 10px;
+}
+
+#StatusBadgeLabel {
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#StatusPill {
+  background-color: #e8e8ed;
+  border: none;
+  border-radius: 13px;
+}
+
+#StatusPill:hover {
+  background-color: #dcdce1;
+}
+
+#PageTitle {
+  color: #1d1d1f;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 0 20px 4px 20px;
+}
+
+#InfoLabel {
+  color: #8e8e93;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#InfoValue {
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* --- Surge Cards (background is also set per-widget locally in makeCard) --- */
+#SurgeCard {
+  background-color: #ffffff;
+  border: 1px solid #e3e3e8;
+  border-radius: 12px;
+}
+
+#CardTitle {
+  color: #8e8e93;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#CardBigValue {
+  color: #1d1d1f;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+#CardUnit {
+  color: #8e8e93;
+  font-size: 14px;
+  font-weight: 400;
+  padding-bottom: 4px;
+}
+
+#SubLabel {
+  color: #8e8e93;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#SubValue {
+  color: #1d1d1f;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#TrafficToggle {
+  background-color: #e8e8ed;
+  color: #8e8e93;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#TrafficToggle:checked {
+  background-color: #007aff;
+  color: #ffffff;
+}
+
+#TrafficProgressBar {
+  background-color: #e8e8ed;
+  border-radius: 6px;
+}
+
+#MiniSpeedChart {
+  background-color: transparent;
+  border: none;
+}
+
+/* --- Requests Page --- */
+#RequestsFilterBar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+#RequestsCountLabel {
+  color: #8e8e93;
+  font-size: 12px;
+  padding-left: 8px;
+}
+
+/* --- Logs Page --- */
+#LogsToolbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+#LogsClearButton {
+  background-color: #e8e8ed;
+  color: #1d1d1f;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#LogsClearButton:hover {
+  background-color: #d2d2d7;
+}
+
+/* --- DNS Placeholder --- */
+#DNSPage {
+  background-color: #f5f5f7;
+}
+
+#DNSPlaceholder {
+  background-color: #ffffff;
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+}
+
+#DNSTitle {
+  color: #1d1d1f;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#DNSDescription {
+  color: #8e8e93;
+  font-size: 13px;
+}
+
+/* --- Settings Page --- */
+#SettingsPage {
+  background-color: #f5f5f7;
+}
+
+#SettingsPage QGroupBox {
+  background-color: #ffffff;
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+  margin-top: 12px;
+  padding-top: 16px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+#SettingsPage QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 12px;
+  padding: 0 6px;
+}
+
+#SettingsPage QLabel {
+  color: #1d1d1f;
+}
+
+#SettingsPage QLineEdit,
+#SettingsPage QComboBox {
+  background-color: #f5f5f7;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #1d1d1f;
+}
+
+#SettingsPage QLineEdit:focus,
+#SettingsPage QComboBox:focus {
+  border-color: #007aff;
+}
+
+#SettingsPage QCheckBox {
+  color: #1d1d1f;
+  spacing: 6px;
+}
+
+#SettingsPage QPushButton {
+  background-color: #e8e8ed;
+  color: #1d1d1f;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-weight: 500;
+}
+
+#SettingsPage QPushButton:hover {
+  background-color: #d2d2d7;
+}
+
+/* --- Overview Page --- */
+#OverviewPage {
+  background-color: #f5f5f7;
+}

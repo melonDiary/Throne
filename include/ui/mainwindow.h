@@ -30,12 +30,21 @@
 #include <QThreadPool>
 #include <QLocalServer>
 #include <QLocalSocket>
+#include <QStackedWidget>
 
 #include "group/GroupSort.hpp"
 #include "include/global/GuiUtils.hpp"
 #include "include/ui/utils/DataViewHtmlGenerator.h"
 #include "include/ui/utils/ProfilesTableModel.h"
 #include "ui_mainwindow.h"
+
+class SidebarWidget;
+class DashboardPage;
+class OverviewPage;
+class RequestsPage;
+class DNSPage;
+class LogsPage;
+class SettingsPage;
 
 #endif
 
@@ -207,6 +216,17 @@ private:
     int toolTipID;
     //
     SpeedWidget *speedChartWidget;
+
+    // Surge-style layout
+    void setupSurgeLayout();
+    SidebarWidget *m_sidebar = nullptr;
+    QStackedWidget *m_stackedWidget = nullptr;
+    DashboardPage *m_dashboardPage = nullptr;
+    OverviewPage *m_overviewPage = nullptr;
+    RequestsPage *m_requestsPage = nullptr;
+    DNSPage *m_dnsPage = nullptr;
+    LogsPage *m_logsPage = nullptr;
+    SettingsPage *m_settingsPage = nullptr;
     //
     // for data view
     QDateTime lastUpdated = QDateTime::currentDateTime();

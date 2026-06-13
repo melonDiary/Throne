@@ -2214,3 +2214,344 @@ PlotWidget {
   /* Fix cut labels in plots #134 */
   padding: 0px;
 }
+
+/* ==========================================================================
+   SURGE-STYLE UI — LIGHT THEME
+   ========================================================================== */
+
+/* --- Sidebar --- */
+#SidebarWidget {
+  background-color: #f5f5f7;
+  border-right: 1px solid #d2d2d7;
+}
+
+#SidebarSectionLabel {
+  color: #8e8e93;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#SidebarNavButton {
+  background-color: transparent;
+  color: #1d1d1f;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+
+#SidebarNavButton:hover {
+  background-color: #e8e8ed;
+}
+
+#SidebarNavButton:checked {
+  background-color: #007aff;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* --- Dashboard --- */
+#DashboardPage {
+  background-color: #f5f5f7;
+}
+
+#DashboardScroll {
+  background-color: #f5f5f7;
+}
+
+#SurgeStatusBar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+#EventBadge {
+  background-color: #e8e8ed;
+  color: #8e8e93;
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+#StatusDotGreen {
+  color: #34c759;
+  font-size: 10px;
+}
+
+#StatusBadgeLabel {
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#PageTitle {
+  color: #1d1d1f;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 0 20px 4px 20px;
+}
+
+#InfoLabel {
+  color: #8e8e93;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#InfoValue {
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* --- Surge Cards --- */
+#SurgeCard {
+  background-color: #ffffff;
+  border: 1px solid #b8b8c0;
+  border-radius: 12px;
+}
+
+#CardTitle {
+  color: #8e8e93;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#CardBigValue {
+  color: #1d1d1f;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+#CardUnit {
+  color: #8e8e93;
+  font-size: 14px;
+  font-weight: 400;
+  align-self: flex-end;
+  padding-bottom: 4px;
+}
+
+#SubLabel {
+  color: #8e8e93;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#SubValue {
+  color: #1d1d1f;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#TrafficToggle {
+  background-color: #e8e8ed;
+  color: #8e8e93;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#TrafficToggle:checked {
+  background-color: #007aff;
+  color: #ffffff;
+}
+
+#TrafficProgressBar {
+  background-color: #e8e8ed;
+  border-radius: 6px;
+}
+
+#MiniSpeedChart {
+  background-color: transparent;
+  border: none;
+}
+
+/* --- Dashboard Route Rules Card --- */
+#RouteProfileName {
+  color: #1d1d1f;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#RouteRuleCount {
+  color: #8e8e93;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#EditButton {
+  background-color: #007aff;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#EditButton:hover {
+  background-color: #0056b3;
+}
+
+#RuleOutbound {
+  background-color: #e8e8ed;
+  color: #1d1d1f;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 50px;
+}
+
+#RuleDescription {
+  color: #1d1d1f;
+  font-size: 12px;
+}
+
+#MoreRulesLabel {
+  color: #8e8e93;
+  font-size: 11px;
+  font-style: italic;
+  padding: 4px 8px;
+}
+
+/* --- Dashboard DNS Config Card --- */
+#DnsLabel {
+  color: #8e8e93;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#DnsValue {
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* --- Requests Page --- */
+#RequestsFilterBar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+#RequestsCountLabel {
+  color: #8e8e93;
+  font-size: 12px;
+  padding-left: 8px;
+}
+
+/* --- Logs Page --- */
+#LogsToolbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+#LogsClearButton {
+  background-color: #e8e8ed;
+  color: #1d1d1f;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#LogsClearButton:hover {
+  background-color: #d2d2d7;
+}
+
+/* --- DNS Placeholder --- */
+#DNSPage {
+  background-color: #f5f5f7;
+}
+
+#DNSPlaceholder {
+  background-color: #ffffff;
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+}
+
+#DNSTitle {
+  color: #1d1d1f;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#DNSDescription {
+  color: #8e8e93;
+  font-size: 13px;
+}
+
+/* --- Settings Page --- */
+#SettingsPage {
+  background-color: #f5f5f7;
+}
+
+#SettingsPage QGroupBox {
+  background-color: #ffffff;
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+  margin-top: 12px;
+  padding-top: 16px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+#SettingsPage QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 12px;
+  padding: 0 6px;
+}
+
+#SettingsPage QLabel {
+  color: #1d1d1f;
+}
+
+#SettingsPage QLineEdit,
+#SettingsPage QComboBox {
+  background-color: #f5f5f7;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #1d1d1f;
+}
+
+#SettingsPage QLineEdit:focus,
+#SettingsPage QComboBox:focus {
+  border-color: #007aff;
+}
+
+#SettingsPage QCheckBox {
+  color: #1d1d1f;
+  spacing: 6px;
+}
+
+#SettingsPage QPushButton {
+  background-color: #e8e8ed;
+  color: #1d1d1f;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-weight: 500;
+}
+
+#SettingsPage QPushButton:hover {
+  background-color: #d2d2d7;
+}
+
+/* --- Overview Page --- */
+#OverviewPage {
+  background-color: #f5f5f7;
+}
