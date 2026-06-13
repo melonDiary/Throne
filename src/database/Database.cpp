@@ -139,6 +139,23 @@ namespace Configs {
         }
     }
 
+    void Database::execBatchUpdateTraffic0(const std::vector<TrafficUpdateRow>& rows) {
+        if (rows.empty()) return;
+        // One transaction + one prepared statement reused across rows: a single
+        // fsync for the whole batch instead of one per profile.
+        SQLite::Transaction tx(db);
+        SQLite::Statement stmt(db, "UPDATE profiles SET traffic_dl = ?, traffic_up = ? WHERE id = ?");
+        for (const auto& r : rows) {
+            stmt.bind(1, static_cast<int64_t>(r.traffic_dl));
+            stmt.bind(2, static_cast<int64_t>(r.traffic_up));
+            stmt.bind(3, r.id);
+            stmt.exec();
+            stmt.reset();
+        }
+        tx.commit();
+        maybeCheckpoint(static_cast<int>(rows.size()));
+    }
+
     void Database::backupTo(const std::string& destPath) {
         SQLite::Database destDb(destPath, SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE);
         SQLite::Backup backup(destDb, db);

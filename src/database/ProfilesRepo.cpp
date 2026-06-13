@@ -604,6 +604,24 @@ namespace Configs {
         return true;
     }
 
+    void ProfilesRepo::SaveTrafficBatch(const QList<std::shared_ptr<Profile>>& profiles) {
+        // Snapshot values here (calling thread) so the background lambda never
+        // touches the Profile objects.
+        std::vector<TrafficUpdateRow> rows;
+        rows.reserve(profiles.size());
+        for (const auto& p : profiles) {
+            if (p && p->id >= 0) {
+                rows.push_back({p->id,
+                                static_cast<long long>(p->traffic_downlink),
+                                static_cast<long long>(p->traffic_uplink)});
+            }
+        }
+        if (rows.empty()) return;
+        runOnNewThread([=, this] {
+            db.execBatchUpdateTraffic(rows);
+        });
+    }
+
     void ProfilesRepo::SaveBatch(const QList<std::shared_ptr<Profile>>& profiles) {
         runOnNewThread([=, this] {
             QList<std::shared_ptr<Profile>> valid;

@@ -31,7 +31,9 @@ namespace Stats {
         // rates from all groups into the proxy entry for the status bar.
         for (auto& group : groups) {
             const auto tagKey = group.watchTag.toStdString();
-            if (!resp.ups.contains(tagKey)) continue;
+            // ups/downs are independent maps from the core; require both so a
+            // one-sided entry can't throw out_of_range on the .at() below.
+            if (!resp.ups.contains(tagKey) || !resp.downs.contains(tagKey)) continue;
             const auto interval = now - group.last_update;
             group.last_update = now;
             if (interval <= 0) continue;
@@ -52,7 +54,7 @@ namespace Stats {
         direct->uplink_rate = 0;
         direct->downlink_rate = 0;
         const std::string directTag = "direct";
-        if (resp.ups.contains(directTag)) {
+        if (resp.ups.contains(directTag) && resp.downs.contains(directTag)) {
             const auto interval = now - direct_last_update;
             direct_last_update = now;
             if (interval > 0) {
@@ -96,31 +98,57 @@ namespace Stats {
                 }
             }
 
-            // do update
+            // do update, then snapshot everything the UI and persistence need
+            // while still holding the lock. The UI lambda below captures only
+            // by-value locals, so it never reads looper state (proxy/direct/
+            // groups) that the next tick or SetChainGroups concurrently mutates.
             loop_mutex.lock();
 
             UpdateAll();
 
+            const bool hasProxy = (proxy != nullptr);
+            const QString statusText = hasProxy
+                ? QObject::tr("Proxy: %1\nDirect: %2").arg(DisplaySpeed(proxy), DisplaySpeed(direct))
+                : QString();
+            const double proxyDown  = hasProxy ? proxy->downlink_rate  : 0;
+            const double proxyUp    = hasProxy ? proxy->uplink_rate    : 0;
+            const double directDown = hasProxy ? direct->downlink_rate : 0;
+            const double directUp   = hasProxy ? direct->uplink_rate   : 0;
+
+            // One proxy-list refresh and one batched traffic write per tick,
+            // instead of one of each per profile.
+            QList<int> ids;
+            QList<std::shared_ptr<Configs::Profile>> toSave;
+            for (const auto& group : groups) {
+                for (const auto& profile : group.profiles) {
+                    ids.append(profile->id);
+                    toSave.append(profile);
+                }
+            }
+
             loop_mutex.unlock();
 
-            // post to UI
-            runOnUiThread([=,this] {
+            // Persist off the UI thread; SaveTrafficBatch snapshots the traffic
+            // values here on the looper thread (consistent with UpdateAll above).
+            if (!toSave.isEmpty()) {
+                Configs::dataManager->profilesRepo->SaveTrafficBatch(toSave);
+            }
+
+            runOnUiThread([=] {
                 auto m = GetMainWindow();
-                if (proxy != nullptr) {
-                    m->refresh_status(QObject::tr("Proxy: %1\nDirect: %2").arg(DisplaySpeed(proxy), DisplaySpeed(direct)));
-                    m->update_traffic_graph(proxy->downlink_rate, proxy->uplink_rate, direct->downlink_rate, direct->uplink_rate);
+                if (hasProxy) {
+                    m->refresh_status(statusText);
+                    m->update_traffic_graph(proxyDown, proxyUp, directDown, directUp);
                 }
-                for (const auto& group : groups) {
-                    for (const auto& profile : group.profiles) {
-                        m->refresh_proxy_list({profile->id});
-                        Configs::dataManager->profilesRepo->SaveTraffic(profile);
-                    }
-                }
+                if (!ids.isEmpty()) m->refresh_proxy_list(ids);
             });
         }
     }
 
     void TrafficLooper::SetChainGroups(const QList<Configs::TrafficChainGroup>& configGroups) {
+        // Called from a worker thread on profile start; lock so rebuilding
+        // proxy/direct/groups can't race with the looper thread's UpdateAll().
+        QMutexLocker locker(&loop_mutex);
         proxy = std::make_shared<TrafficLooperEntry>();
         proxy->tag = "proxy";
         direct = std::make_shared<TrafficLooperEntry>();

@@ -25,6 +25,14 @@ namespace Configs {
         long long traffic_dl = 0;
         long long traffic_up = 0;
     };
+    // Lightweight row for traffic-only updates (per-second traffic loop). Unlike
+    // ProfileInsertRow this touches only the two traffic columns, never a full
+    // row replace.
+    struct TrafficUpdateRow {
+        int id;
+        long long traffic_dl;
+        long long traffic_up;
+    };
     // Which logical categories a backup contains / a restore should apply.
     // profiles -> groups, groups_order, profiles tables
     // routes   -> route_profiles, route_rules tables
@@ -66,6 +74,8 @@ namespace Configs {
                                          const std::vector<int>& pairs);
         void execBatchInsertProfilesChunk(const std::vector<ProfileInsertRow>& rows);
         void execBatchReplaceProfilesChunk(const std::vector<ProfileInsertRow>& rows);
+        // Update only traffic columns for many profiles in one transaction.
+        void execBatchUpdateTraffic0(const std::vector<TrafficUpdateRow>& rows);
     public:
         Database(const std::string& path)
             : db(path, SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE) {
@@ -244,6 +254,14 @@ namespace Configs {
                 execBatchReplaceProfiles0(rows);
             } catch (std::exception& e) {
                 NotifyError("execBatchReplaceProfiles", e);
+            }
+        }
+
+        void execBatchUpdateTraffic(const std::vector<TrafficUpdateRow>& rows) {
+            try {
+                execBatchUpdateTraffic0(rows);
+            } catch (std::exception& e) {
+                NotifyError("execBatchUpdateTraffic", e);
             }
         }
 

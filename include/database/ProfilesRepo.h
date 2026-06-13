@@ -84,6 +84,11 @@ namespace Configs {
         // Update only the traffic field of the profile in the database (no existence check, just UPDATE).
         bool SaveTraffic(const std::shared_ptr<Profile>& profile);
 
+        // Batch traffic update: snapshots traffic values on the calling thread,
+        // then runs one transaction on a background thread. Replaces calling
+        // SaveTraffic per profile (which spawned a thread + statement each).
+        void SaveTrafficBatch(const QList<std::shared_ptr<Profile>>& profiles);
+
         // Batch save: runs on a new thread, filters to non-null and id >= 0, then batch replace (same chunking as AddProfileBatch).
         void SaveBatch(const QList<std::shared_ptr<Profile>>& profiles);
     };
