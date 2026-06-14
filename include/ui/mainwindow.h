@@ -227,6 +227,8 @@ private:
 
     // Surge-style layout
     void setupSurgeLayout();
+    void refreshPolicyPage();
+    void refreshRulePage();
     SidebarWidget *m_sidebar = nullptr;
     QStackedWidget *m_stackedWidget = nullptr;
     DashboardPage *m_dashboardPage = nullptr;
@@ -235,6 +237,8 @@ private:
     DNSPage *m_dnsPage = nullptr;
     LogsPage *m_logsPage = nullptr;
     SettingsPage *m_settingsPage = nullptr;
+    QWidget *m_policyPage = nullptr;
+    QWidget *m_rulePage = nullptr;
     //
     // for data view
     QDateTime lastUpdated = QDateTime::currentDateTime();

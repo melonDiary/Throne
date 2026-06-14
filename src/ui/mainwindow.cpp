@@ -3466,31 +3466,17 @@ void MainWindow::setupSurgeLayout() {
     m_dnsPage = new DNSPage(this);
     m_stackedWidget->addWidget(m_dnsPage);
 
-    // --- Page 4: Policy (placeholder) ---
-    auto *policyPage = new QWidget();
-    auto *policyLayout = new QVBoxLayout(policyPage);
-    policyLayout->setContentsMargins(20, 8, 20, 16);
-    auto *policyTitle = new QLabel("Policy");
-    policyTitle->setObjectName("PageTitle");
-    policyLayout->addWidget(policyTitle);
-    auto *policyDesc = new QLabel("Proxy policy management will be available here.");
-    policyDesc->setObjectName("PageDescription");
-    policyLayout->addWidget(policyDesc);
-    policyLayout->addStretch();
-    m_stackedWidget->addWidget(policyPage);
+    // --- Page 4: Policy (subscriptions) ---
+    m_policyPage = new QWidget();
+    new QVBoxLayout(m_policyPage);
+    refreshPolicyPage();
+    m_stackedWidget->addWidget(m_policyPage);
 
-    // --- Page 5: Rule (placeholder) ---
-    auto *rulePage = new QWidget();
-    auto *ruleLayout = new QVBoxLayout(rulePage);
-    ruleLayout->setContentsMargins(20, 8, 20, 16);
-    auto *ruleTitle = new QLabel("Rule");
-    ruleTitle->setObjectName("PageTitle");
-    ruleLayout->addWidget(ruleTitle);
-    auto *ruleDesc = new QLabel("Proxy rule management will be available here.");
-    ruleDesc->setObjectName("PageDescription");
-    ruleLayout->addWidget(ruleDesc);
-    ruleLayout->addStretch();
-    m_stackedWidget->addWidget(rulePage);
+    // --- Page 5: Rule (routing rules) ---
+    m_rulePage = new QWidget();
+    new QVBoxLayout(m_rulePage);
+    refreshRulePage();
+    m_stackedWidget->addWidget(m_rulePage);
 
     // --- Page 6: Logs ---
     m_logsPage = new LogsPage(this);
@@ -3531,6 +3517,10 @@ void MainWindow::setupSurgeLayout() {
         m_stackedWidget->setCurrentIndex(index);
         if (index == SidebarWidget::Settings) {
             m_settingsPage->loadSettings();
+        } else if (index == SidebarWidget::Policy) {
+            refreshPolicyPage();
+        } else if (index == SidebarWidget::Rule) {
+            refreshRulePage();
         }
     });
 
@@ -3542,4 +3532,75 @@ void MainWindow::setupSurgeLayout() {
                                   running != nullptr);
     m_dashboardPage->updateSpModes(Configs::dataManager->settingsRepo->spmode_system_proxy,
                                    Configs::dataManager->settingsRepo->spmode_vpn);
+}
+
+// Policy page = subscription manager. Snapshot of groups + a button into the existing
+// DialogManageGroups; rebuilt on navigation (see pageActivated).
+void MainWindow::refreshPolicyPage() {
+    auto *lay = qobject_cast<QVBoxLayout *>(m_policyPage->layout());
+    if (!lay) return;
+    QLayoutItem *item;
+    while ((item = lay->takeAt(0))) { if (auto *w = item->widget()) w->deleteLater(); delete item; }
+    lay->setContentsMargins(20, 8, 20, 16);
+    lay->setSpacing(8);
+
+    auto *title = new QLabel(tr("Subscriptions"));
+    title->setObjectName("PageTitle");
+    lay->addWidget(title);
+
+    auto *manage = new QPushButton(tr("Manage Subscriptions..."));
+    manage->setObjectName("EditButton");
+    connect(manage, &QPushButton::clicked, this, [this] { on_menu_manage_groups_triggered(); refreshPolicyPage(); });
+    lay->addWidget(manage, 0, Qt::AlignLeft);
+
+    for (int gid : Configs::dataManager->groupsRepo->GetGroupsTabOrder()) {
+        auto g = Configs::dataManager->groupsRepo->GetGroup(gid);
+        if (!g) continue;
+        auto *row = new QLabel(QString("%1   —   %2   (%3)")
+                                   .arg(g->name, g->url.isEmpty() ? tr("manual") : g->url)
+                                   .arg(g->Profiles().size()));
+        row->setObjectName("InfoValue");
+        lay->addWidget(row);
+    }
+    lay->addStretch();
+}
+
+// Rule page = the active route profile's rules + a button into DialogManageRoutes.
+void MainWindow::refreshRulePage() {
+    auto *lay = qobject_cast<QVBoxLayout *>(m_rulePage->layout());
+    if (!lay) return;
+    QLayoutItem *item;
+    while ((item = lay->takeAt(0))) { if (auto *w = item->widget()) w->deleteLater(); delete item; }
+    lay->setContentsMargins(20, 8, 20, 16);
+    lay->setSpacing(8);
+
+    auto *title = new QLabel(tr("Routing Rules"));
+    title->setObjectName("PageTitle");
+    lay->addWidget(title);
+
+    auto *manage = new QPushButton(tr("Manage Routes..."));
+    manage->setObjectName("EditButton");
+    connect(manage, &QPushButton::clicked, this, [this] { on_menu_routing_settings_triggered(); refreshRulePage(); });
+    lay->addWidget(manage, 0, Qt::AlignLeft);
+
+    auto route = Configs::dataManager->routesRepo->GetRouteProfile(Configs::dataManager->settingsRepo->current_route_id);
+    if (!route) {
+        auto *l = new QLabel(tr("Default routing"));
+        l->setObjectName("InfoValue");
+        lay->addWidget(l);
+        lay->addStretch();
+        return;
+    }
+
+    auto *sub = new QLabel(route->name);
+    sub->setObjectName("SubValue");
+    lay->addWidget(sub);
+    for (const auto &r : route->Rules) {
+        if (!r) continue;
+        QString name = r->name.isEmpty() ? Configs::ruleTypeToString((Configs::ruleType) r->type) : r->name;
+        auto *row = new QLabel(QString("%1   →   %2").arg(name, Configs::outboundIDToString(r->outboundID)));
+        row->setObjectName("InfoValue");
+        lay->addWidget(row);
+    }
+    lay->addStretch();
 }
