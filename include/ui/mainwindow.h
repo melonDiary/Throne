@@ -244,6 +244,7 @@ private:
     QTimer *m_latencyTimer = nullptr;
     int m_latInternet = -1;
     int m_latDns = -1;
+    int m_latRouter = -1;
     //
     // for data view
     QDateTime lastUpdated = QDateTime::currentDateTime();

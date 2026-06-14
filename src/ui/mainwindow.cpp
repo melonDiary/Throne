@@ -82,6 +82,9 @@
 #include <QTcpSocket>
 #include <QElapsedTimer>
 #include <QNetworkInformation>
+#ifdef Q_OS_WIN
+#include "include/sys/windows/guihelper.h"
+#endif
 #include <QToolTip>
 #include <QMimeData>
 #include <random>
@@ -3612,6 +3615,9 @@ void MainWindow::refreshRulePage() {
 void MainWindow::updateDashboardNetwork() {
     if (!m_dashboardPage) return;
     QString name = "Unknown";
+#ifdef Q_OS_WIN
+    name = Windows_ActiveNetworkMedium();
+#else
     if (QNetworkInformation::loadDefaultBackend()) {
         if (auto *ni = QNetworkInformation::instance()) {
             switch (ni->transportMedium()) {
@@ -3623,6 +3629,7 @@ void MainWindow::updateDashboardNetwork() {
             }
         }
     }
+#endif
     m_dashboardPage->updateNetwork(name);
 }
 
@@ -3631,12 +3638,16 @@ void MainWindow::updateDashboardNetwork() {
 // proxy-tunneled probe — add when worth it).
 void MainWindow::probeLatency() {
     if (!m_dashboardPage) return;
+#ifdef Q_OS_WIN
+    m_latRouter = Windows_PingGatewayMs(); // ~1ms on LAN; 250ms timeout only if unreachable
+#endif
+    m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, -1);
     {
         auto *sock = new QTcpSocket(this);
         QElapsedTimer t; t.start();
         connect(sock, &QTcpSocket::connected, this, [this, sock, t] {
             m_latInternet = (int) t.elapsed();
-            m_dashboardPage->updateLatency(m_latInternet, -1, m_latDns, -1);
+            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, -1);
             sock->abort();
             sock->deleteLater();
         });
@@ -3647,7 +3658,7 @@ void MainWindow::probeLatency() {
         QElapsedTimer t; t.start();
         QHostInfo::lookupHost("www.gstatic.com", this, [this, t](const QHostInfo &) {
             m_latDns = (int) t.elapsed();
-            m_dashboardPage->updateLatency(m_latInternet, -1, m_latDns, -1);
+            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, -1);
         });
     }
 }

@@ -578,7 +578,7 @@ void DashboardPage::updateConnectionCount(int count, int processes, int devices)
 
 void DashboardPage::updateLatency(int internetMs, int routerMs, int dnsMs, int proxyMs) {
     m_latencyValue->setText(internetMs > 0 ? QString("%1 ms").arg(internetMs) : "--");
-    m_routerValue->setText(routerMs >= 0 ? QString("%1 ms").arg(routerMs) : "≤1 ms");
+    m_routerValue->setText(routerMs >= 0 ? QString("%1 ms").arg(routerMs) : "--");
     m_dnsValue->setText(dnsMs >= 0 ? QString("%1 ms").arg(dnsMs) : "--");
     m_proxyLatencyValue->setText(proxyMs >= 0 ? QString("%1 ms").arg(proxyMs) : "--");
 }
