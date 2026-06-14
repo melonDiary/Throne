@@ -52,6 +52,12 @@ namespace Stats {
         // dashboard TOTAL TRAFFIC card. ponytail: session-only, not persisted.
         qint64 proxy_total = 0;
         qint64 direct_total = 0;
+        // Rolling today/month buckets for the dashboard TOTAL TRAFFIC card.
+        qint64 tick_delta = 0;     // bytes this tick
+        qint64 today_bytes = -1;   // -1 = not yet loaded from settings
+        qint64 month_bytes = 0;
+        QString today_key, month_key;
+        int save_counter = 0;
     };
 
     extern TrafficLooper *trafficLooper;

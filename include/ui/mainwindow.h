@@ -79,7 +79,7 @@ public:
 
     void update_traffic_graph(int proxyDl, int proxyUp, int directDl, int directUp);
 
-    void update_total_traffic(qint64 directBytes, qint64 proxyBytes);
+    void update_total_traffic(qint64 directBytes, qint64 proxyBytes, qint64 todayBytes, qint64 monthBytes);
 
     void UpdateDashboardConnStats(int count, int processes,
                                   const QList<QPair<QString, qint64>> &client,

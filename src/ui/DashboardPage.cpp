@@ -322,15 +322,24 @@ QWidget* DashboardPage::createTotalTrafficCard() {
     headerLayout->addWidget(title);
     headerLayout->addStretch();
 
-    auto *todayBtn = new QPushButton("TODAY");
-    todayBtn->setObjectName("TrafficToggle");
-    todayBtn->setCheckable(true);
-    todayBtn->setChecked(true);
-    auto *monthBtn = new QPushButton("MONTH");
-    monthBtn->setObjectName("TrafficToggle");
-    monthBtn->setCheckable(true);
-    headerLayout->addWidget(todayBtn);
-    headerLayout->addWidget(monthBtn);
+    m_todayBtn = new QPushButton("TODAY");
+    m_todayBtn->setObjectName("TrafficToggle");
+    m_todayBtn->setCheckable(true);
+    m_todayBtn->setChecked(true);
+    m_monthBtn = new QPushButton("MONTH");
+    m_monthBtn->setObjectName("TrafficToggle");
+    m_monthBtn->setCheckable(true);
+    auto *ttGrp = new QButtonGroup(this);
+    ttGrp->setExclusive(true);
+    ttGrp->addButton(m_todayBtn, 0);
+    ttGrp->addButton(m_monthBtn, 1);
+    connect(ttGrp, &QButtonGroup::idClicked, this, [this](int id) {
+        m_totalMode = id;
+        qint64 shown = id == 1 ? m_monthBytes : m_todayBytes;
+        m_totalTrafficValue->setText(QString::number(shown / (1024.0 * 1024.0), 'f', 0));
+    });
+    headerLayout->addWidget(m_todayBtn);
+    headerLayout->addWidget(m_monthBtn);
     layout->addLayout(headerLayout);
 
     auto *valRow = new QHBoxLayout();
@@ -539,9 +548,11 @@ void DashboardPage::updateExternalIp(const QString &ip) {
     m_externalIpValue->setText(ip.isEmpty() ? "--" : ip);
 }
 
-void DashboardPage::updateTotalTraffic(qint64 directBytes, qint64 proxyBytes) {
-    qint64 total = directBytes + proxyBytes;
-    m_totalTrafficValue->setText(QString::number(total / (1024.0 * 1024.0), 'f', 0));
+void DashboardPage::updateTotalTraffic(qint64 directBytes, qint64 proxyBytes, qint64 todayBytes, qint64 monthBytes) {
+    m_todayBytes = todayBytes;
+    m_monthBytes = monthBytes;
+    qint64 shown = m_totalMode == 1 ? monthBytes : todayBytes;
+    m_totalTrafficValue->setText(QString::number(shown / (1024.0 * 1024.0), 'f', 0));
     m_directTrafficValue->setText(formatBytes(directBytes));
     m_proxyTrafficValue->setText(formatBytes(proxyBytes));
 }

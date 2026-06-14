@@ -2075,8 +2075,8 @@ void MainWindow::update_traffic_graph(int proxyDl, int proxyUp, int directDl, in
     }
 }
 
-void MainWindow::update_total_traffic(qint64 directBytes, qint64 proxyBytes) {
-    if (m_dashboardPage) m_dashboardPage->updateTotalTraffic(directBytes, proxyBytes);
+void MainWindow::update_total_traffic(qint64 directBytes, qint64 proxyBytes, qint64 todayBytes, qint64 monthBytes) {
+    if (m_dashboardPage) m_dashboardPage->updateTotalTraffic(directBytes, proxyBytes, todayBytes, monthBytes);
 }
 
 void MainWindow::UpdateDashboardConnStats(int count, int processes,

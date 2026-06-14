@@ -6,6 +6,7 @@
 #include <QThread>
 #include <QJsonDocument>
 #include <QElapsedTimer>
+#include <QDate>
 
 #include "include/database/ProfilesRepo.h"
 
@@ -25,6 +26,7 @@ namespace Stats {
 
         proxy->uplink_rate = 0;
         proxy->downlink_rate = 0;
+        tick_delta = 0;
 
         // For each chain group, read the matched-outbound's delta-since-last-query
         // and credit it to every user-visible profile in the chain. Aggregate
@@ -48,6 +50,7 @@ namespace Stats {
             proxy->uplink_rate += group.uplink_rate;
             proxy->downlink_rate += group.downlink_rate;
             proxy_total += up + down;
+            tick_delta += up + down;
         }
 
         // direct: not part of any chain group, tracked on its own for the
@@ -64,6 +67,7 @@ namespace Stats {
                 direct->uplink_rate = static_cast<double>(up) * 1000.0 / static_cast<double>(interval);
                 direct->downlink_rate = static_cast<double>(down) * 1000.0 / static_cast<double>(interval);
                 direct_total += up + down;
+                tick_delta += up + down;
             }
         }
     }
@@ -119,6 +123,31 @@ namespace Stats {
             const qint64 sProxyTotal  = proxy_total;
             const qint64 sDirectTotal = direct_total;
 
+            // Rolling today/month buckets: lazy-load from settings, reset on date change,
+            // accumulate this tick's bytes, persist every ~30 ticks (and snapshot for UI).
+            if (today_bytes < 0) {
+                auto *st = Configs::dataManager->settingsRepo.get();
+                today_key = st->traffic_today_key;
+                today_bytes = st->traffic_today.toLongLong();
+                month_key = st->traffic_month_key;
+                month_bytes = st->traffic_month.toLongLong();
+            }
+            const QString dayKey = QDate::currentDate().toString("yyyyMMdd");
+            const QString monKey = QDate::currentDate().toString("yyyyMM");
+            if (today_key != dayKey) { today_key = dayKey; today_bytes = 0; }
+            if (month_key != monKey) { month_key = monKey; month_bytes = 0; }
+            today_bytes += tick_delta;
+            month_bytes += tick_delta;
+            const qint64 sToday = today_bytes;
+            const qint64 sMonth = month_bytes;
+            if (++save_counter >= 30) {
+                save_counter = 0;
+                auto *st = Configs::dataManager->settingsRepo.get();
+                st->traffic_today = QString::number(today_bytes); st->traffic_today_key = today_key;
+                st->traffic_month = QString::number(month_bytes); st->traffic_month_key = month_key;
+                st->Save();
+            }
+
             // One proxy-list refresh and one batched traffic write per tick,
             // instead of one of each per profile.
             QList<int> ids;
@@ -143,7 +172,7 @@ namespace Stats {
                 if (hasProxy) {
                     m->refresh_status(statusText);
                     m->update_traffic_graph(proxyDown, proxyUp, directDown, directUp);
-                    m->update_total_traffic(sDirectTotal, sProxyTotal);
+                    m->update_total_traffic(sDirectTotal, sProxyTotal, sToday, sMonth);
                 }
                 if (!ids.isEmpty()) m->refresh_proxy_list(ids);
             });

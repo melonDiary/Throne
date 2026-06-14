@@ -133,6 +133,11 @@ namespace Configs {
 
         // Routing
         int current_route_id = 1;
+        // Dashboard rolling traffic buckets (bytes as strings; reset by date key).
+        QString traffic_today = "0";
+        QString traffic_today_key;
+        QString traffic_month = "0";
+        QString traffic_month_key;
         QString remote_dns = "8.8.8.8";
         QString remote_dns_strategy = "";
         QString direct_dns = "localhost";

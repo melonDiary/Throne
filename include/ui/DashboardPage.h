@@ -22,7 +22,7 @@ public:
     void updateConnectionCount(int count, int processes = 0, int devices = 0);
     void updateLatency(int internetMs, int routerMs = -1, int dnsMs = -1, int proxyMs = -1);
     void updateExternalIp(const QString &ip);
-    void updateTotalTraffic(qint64 directBytes, qint64 proxyBytes);
+    void updateTotalTraffic(qint64 directBytes, qint64 proxyBytes, qint64 todayBytes = 0, qint64 monthBytes = 0);
     void updateClientList(const QList<QPair<QString, qint64>> &client,
                           const QList<QPair<QString, qint64>> &domain,
                           const QList<QPair<QString, qint64>> &policy);
@@ -72,6 +72,11 @@ private:
     QLabel *m_totalTrafficValue = nullptr;
     QLabel *m_directTrafficValue = nullptr;
     QLabel *m_proxyTrafficValue = nullptr;
+    QPushButton *m_todayBtn = nullptr;
+    QPushButton *m_monthBtn = nullptr;
+    qint64 m_todayBytes = 0;
+    qint64 m_monthBytes = 0;
+    int m_totalMode = 0; // 0=today, 1=month
 
     // Client list
     QWidget *m_clientListWidget = nullptr;
