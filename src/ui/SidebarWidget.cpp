@@ -3,6 +3,22 @@
 #include <QVBoxLayout>
 #include <QPushButton>
 #include <QLabel>
+#include <QIcon>
+#include <QPixmap>
+#include <QPainter>
+#include <QColor>
+
+// Tint a (monochrome) SVG icon to a flat color via SourceIn — gray when idle, white
+// when the nav item is selected (blue background). ponytail: one icon, recolored.
+static QIcon tintedIcon(const QString &path, const QColor &color) {
+    QPixmap pm = QIcon(path).pixmap(QSize(18, 18));
+    if (pm.isNull()) return {};
+    QPainter p(&pm);
+    p.setCompositionMode(QPainter::CompositionMode_SourceIn);
+    p.fillRect(pm.rect(), color);
+    p.end();
+    return QIcon(pm);
+}
 
 SidebarWidget::SidebarWidget(QWidget *parent) : QWidget(parent) {
     setFixedWidth(180);
@@ -15,7 +31,6 @@ SidebarWidget::SidebarWidget(QWidget *parent) : QWidget(parent) {
     m_buttonGroup = new QButtonGroup(this);
     m_buttonGroup->setExclusive(true);
 
-    // Helper to add a section label
     auto addSection = [&](const QString &text) {
         auto *lbl = new QLabel(text);
         lbl->setObjectName("SidebarSectionLabel");
@@ -23,45 +38,44 @@ SidebarWidget::SidebarWidget(QWidget *parent) : QWidget(parent) {
         layout->addWidget(lbl);
     };
 
-    // Helper to add a nav button
-    auto addNav = [&](const QString &label, int id) {
+    auto addNav = [&](const QString &label, int id, const QString &iconPath) {
         auto *btn = new QPushButton(label, this);
         btn->setCheckable(true);
         btn->setObjectName("SidebarNavButton");
-        btn->setMinimumHeight(32);
+        btn->setMinimumHeight(34);
+        btn->setIconSize(QSize(18, 18));
+        btn->setIcon(tintedIcon(iconPath, QColor("#8e8e93")));
+        connect(btn, &QPushButton::toggled, this, [btn, iconPath](bool checked) {
+            btn->setIcon(tintedIcon(iconPath, checked ? QColor("#ffffff") : QColor("#8e8e93")));
+        });
         layout->addWidget(btn);
         m_buttons.append(btn);
         m_buttonGroup->addButton(btn, id);
         return btn;
     };
 
-    // Main section (no label, like Surge)
-    addNav("Activity", Dashboard);
-    addNav("Overview", Overview);
+    addNav("Activity", Dashboard, ":/icon/surge/activity.svg");
+    addNav("Overview", Overview, ":/icon/surge/overview.svg");
 
-    // Clients
     addSection("Clients");
-    addNav("  Process", Requests);
-    addNav("  Device", Dns);
+    addNav("Process", Requests, ":/icon/surge/process.svg");
+    addNav("DNS", Dns, ":/icon/surge/dns.svg");
 
-    // Proxies
     addSection("Proxies");
-    addNav("  Policy", Policy);
-    addNav("  Rule", Rule);
+    addNav("Policy", Policy, ":/icon/surge/policy.svg");
+    addNav("Rule", Rule, ":/icon/surge/rule.svg");
 
-    // Logs
     addSection("Logs");
-    addNav("  Logs", Logs);
+    addNav("Logs", Logs, ":/icon/surge/logs.svg");
 
-    // More
     addSection("More");
-    addNav("  Settings", Settings);
+    addNav("Settings", Settings, ":/icon/surge/settings.svg");
 
     layout->addStretch();
 
     connect(m_buttonGroup, &QButtonGroup::idClicked, this, &SidebarWidget::pageActivated);
 
-    // Default to Dashboard
+    // Default to Dashboard (also tints its icon white via the toggled handler)
     m_buttons[Dashboard]->setChecked(true);
 }
 

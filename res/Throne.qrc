@@ -16,6 +16,14 @@
         <file>icon/material/delete.png</file>
         <file>icon/material/swap-horizontal.png</file>
         <file>surge.qss</file>
+        <file>icon/surge/activity.svg</file>
+        <file>icon/surge/overview.svg</file>
+        <file>icon/surge/process.svg</file>
+        <file>icon/surge/dns.svg</file>
+        <file>icon/surge/policy.svg</file>
+        <file>icon/surge/rule.svg</file>
+        <file>icon/surge/logs.svg</file>
+        <file>icon/surge/settings.svg</file>
     </qresource>
     <qresource prefix="/Throne">
         <file alias="Throne.png">public/Throne.png</file>
