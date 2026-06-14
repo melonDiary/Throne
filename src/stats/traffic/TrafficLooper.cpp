@@ -47,6 +47,7 @@ namespace Stats {
             group.downlink_rate = static_cast<double>(down) * 1000.0 / static_cast<double>(interval);
             proxy->uplink_rate += group.uplink_rate;
             proxy->downlink_rate += group.downlink_rate;
+            proxy_total += up + down;
         }
 
         // direct: not part of any chain group, tracked on its own for the
@@ -62,6 +63,7 @@ namespace Stats {
                 const auto down = resp.downs.at(directTag);
                 direct->uplink_rate = static_cast<double>(up) * 1000.0 / static_cast<double>(interval);
                 direct->downlink_rate = static_cast<double>(down) * 1000.0 / static_cast<double>(interval);
+                direct_total += up + down;
             }
         }
     }
@@ -114,6 +116,8 @@ namespace Stats {
             const double proxyUp    = hasProxy ? proxy->uplink_rate    : 0;
             const double directDown = hasProxy ? direct->downlink_rate : 0;
             const double directUp   = hasProxy ? direct->uplink_rate   : 0;
+            const qint64 sProxyTotal  = proxy_total;
+            const qint64 sDirectTotal = direct_total;
 
             // One proxy-list refresh and one batched traffic write per tick,
             // instead of one of each per profile.
@@ -139,6 +143,7 @@ namespace Stats {
                 if (hasProxy) {
                     m->refresh_status(statusText);
                     m->update_traffic_graph(proxyDown, proxyUp, directDown, directUp);
+                    m->update_total_traffic(sDirectTotal, sProxyTotal);
                 }
                 if (!ids.isEmpty()) m->refresh_proxy_list(ids);
             });
@@ -160,6 +165,8 @@ namespace Stats {
         const auto now = elapsedTimer.isValid() ? elapsedTimer.elapsed() : 0;
 
         groups.clear();
+        proxy_total = 0;
+        direct_total = 0;
         for (const auto& configGroup : configGroups) {
             if (configGroup.watchTag.isEmpty() || configGroup.profiles.isEmpty()) continue;
             TrafficLooperGroup g;

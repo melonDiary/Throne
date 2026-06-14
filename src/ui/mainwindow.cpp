@@ -1835,7 +1835,6 @@ void MainWindow::UpdateConnectionList(const QMap<QString, Stats::ConnectionMetad
     int connCount = ui->connections->rowCount();
     ui->connections->setUpdatesEnabled(true);
     connectionListMu.unlock();
-    if (m_dashboardPage) m_dashboardPage->updateConnectionCount(connCount);
     if (m_requestsPage) m_requestsPage->updateConnectionCount(connCount);
 }
 
@@ -1883,7 +1882,6 @@ void MainWindow::UpdateConnectionListWithRecreate(const QList<Stats::ConnectionM
     int connCount = ui->connections->rowCount();
     ui->connections->setUpdatesEnabled(true);
     connectionListMu.unlock();
-    if (m_dashboardPage) m_dashboardPage->updateConnectionCount(connCount);
     if (m_requestsPage) m_requestsPage->updateConnectionCount(connCount);
 }
 
@@ -2043,6 +2041,7 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     if (m_dashboardPage) {
         m_dashboardPage->updateStatus(running ? running->outbound->DisplayName() : QString(),
                                       running != nullptr);
+        m_dashboardPage->updateExternalIp(running ? running->ip_out : QString());
     }
 }
 
@@ -2070,6 +2069,19 @@ void MainWindow::update_traffic_graph(int proxyDl, int proxyUp, int directDl, in
             chart->AddPointData(pd);
         }
     }
+}
+
+void MainWindow::update_total_traffic(qint64 directBytes, qint64 proxyBytes) {
+    if (m_dashboardPage) m_dashboardPage->updateTotalTraffic(directBytes, proxyBytes);
+}
+
+void MainWindow::UpdateDashboardConnStats(int count, int processes,
+                                          const QList<QPair<QString, qint64>> &client,
+                                          const QList<QPair<QString, qint64>> &domain,
+                                          const QList<QPair<QString, qint64>> &policy) {
+    if (!m_dashboardPage) return;
+    m_dashboardPage->updateConnectionCount(count, processes);
+    m_dashboardPage->updateClientList(client, domain, policy);
 }
 
 // table显示
@@ -3412,6 +3424,10 @@ void MainWindow::setupSurgeLayout() {
     // reuses the full toggle logic (system proxy; TUN elevation via set_spmode_vpn).
     connect(m_dashboardPage, &DashboardPage::toggleSystemProxy, this, [this] { ui->checkBox_SystemProxy->click(); });
     connect(m_dashboardPage, &DashboardPage::toggleVpn, this, [this] { ui->checkBox_VPN->click(); });
+    connect(m_dashboardPage, &DashboardPage::navigateToLogs, this, [this] {
+        m_stackedWidget->setCurrentIndex(SidebarWidget::Logs);
+        m_sidebar->setCurrentPage(SidebarWidget::Logs);
+    });
     m_stackedWidget->addWidget(m_dashboardPage);
 
     // --- Page 1: Overview (profiles table) ---

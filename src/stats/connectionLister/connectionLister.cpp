@@ -1,4 +1,6 @@
 #include <QThread>
+#include <QMap>
+#include <algorithm>
 #include <core/server/gen/libcore.pb.h>
 #include <include/api/RPC.h>
 #include "include/ui/mainwindow_interface.h"
@@ -46,6 +48,8 @@ namespace Stats
         QMap<QString, ConnectionMetadata> toAdd;
         QSet<QString> newState;
         QList<ConnectionMetadata> sorted;
+        QMap<QString, qint64> byProc, byDom, byPol;
+        QSet<QString> procs;
         auto conns = resp.connections;
         for (auto conn : conns)
         {
@@ -60,6 +64,10 @@ namespace Stats
             c.outbound = QString(conn.outbound.value().c_str());
             c.process = QString(conn.process.value().c_str());
             c.protocol = QString(conn.protocol.value().c_str());
+            const qint64 b = c.upload + c.download;
+            if (!c.process.isEmpty())  { byProc[c.process] += b; procs.insert(c.process); }
+            if (!c.domain.isEmpty())     byDom[c.domain]   += b;
+            if (!c.outbound.isEmpty())   byPol[c.outbound] += b;
             if (sort == Default)
             {
                 if (state->contains(c.id))
@@ -78,6 +86,24 @@ namespace Stats
 
         state->clear();
         for (const auto& id : newState) state->insert(id);
+
+        // Dashboard "Activity" stats: connection count, distinct processes, and the
+        // top talkers grouped by client/domain/policy. Computed here (off the UI thread,
+        // full list in hand) every tick regardless of sort mode.
+        auto topN = [](const QMap<QString, qint64>& m, int n) {
+            QList<QPair<QString, qint64>> v;
+            for (auto it = m.begin(); it != m.end(); ++it) v.append({it.key(), it.value()});
+            std::sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
+            return v.mid(0, n);
+        };
+        const auto client = topN(byProc, 6);
+        const auto domain = topN(byDom, 6);
+        const auto policy = topN(byPol, 6);
+        const int connCount = (int) newState.size();
+        const int procCount = (int) procs.size();
+        runOnUiThread([=] {
+            GetMainWindow()->UpdateDashboardConnStats(connCount, procCount, client, domain, policy);
+        });
 
         if (sort == Default)
         {

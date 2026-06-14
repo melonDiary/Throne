@@ -14,6 +14,7 @@
 #include <QGraphicsDropShadowEffect>
 #include <QColor>
 #include <QEvent>
+#include <QButtonGroup>
 
 // === Helper: styled card wrapper ===
 static QFrame* makeCard(QWidget *inner) {
@@ -383,19 +384,25 @@ QWidget* DashboardPage::createClientListCard() {
 
     auto *headerLayout = new QHBoxLayout();
     headerLayout->addStretch();
-    auto *clientBtn = new QPushButton("CLIENT");
-    clientBtn->setObjectName("TrafficToggle");
-    clientBtn->setCheckable(true);
-    clientBtn->setChecked(true);
-    auto *domainBtn = new QPushButton("DOMAIN");
-    domainBtn->setObjectName("TrafficToggle");
-    domainBtn->setCheckable(true);
-    auto *policyBtn = new QPushButton("POLICY");
-    policyBtn->setObjectName("TrafficToggle");
-    policyBtn->setCheckable(true);
-    headerLayout->addWidget(clientBtn);
-    headerLayout->addWidget(domainBtn);
-    headerLayout->addWidget(policyBtn);
+    m_clientBtn = new QPushButton("CLIENT");
+    m_clientBtn->setObjectName("TrafficToggle");
+    m_clientBtn->setCheckable(true);
+    m_clientBtn->setChecked(true);
+    m_domainBtn = new QPushButton("DOMAIN");
+    m_domainBtn->setObjectName("TrafficToggle");
+    m_domainBtn->setCheckable(true);
+    m_policyBtn = new QPushButton("POLICY");
+    m_policyBtn->setObjectName("TrafficToggle");
+    m_policyBtn->setCheckable(true);
+    auto *grp = new QButtonGroup(this);
+    grp->setExclusive(true);
+    grp->addButton(m_clientBtn, 0);
+    grp->addButton(m_domainBtn, 1);
+    grp->addButton(m_policyBtn, 2);
+    connect(grp, &QButtonGroup::idClicked, this, [this](int id) { m_clientMode = id; renderClientList(); });
+    headerLayout->addWidget(m_clientBtn);
+    headerLayout->addWidget(m_domainBtn);
+    headerLayout->addWidget(m_policyBtn);
     layout->addLayout(headerLayout);
 
     m_clientListWidget = new QWidget();
@@ -533,4 +540,38 @@ void DashboardPage::updateTotalTraffic(qint64 directBytes, qint64 proxyBytes) {
     m_totalTrafficValue->setText(QString::number(total / (1024.0 * 1024.0), 'f', 0));
     m_directTrafficValue->setText(formatBytes(directBytes));
     m_proxyTrafficValue->setText(formatBytes(proxyBytes));
+}
+
+void DashboardPage::updateClientList(const QList<QPair<QString, qint64>> &client,
+                                     const QList<QPair<QString, qint64>> &domain,
+                                     const QList<QPair<QString, qint64>> &policy) {
+    m_clientData = client;
+    m_domainData = domain;
+    m_policyData = policy;
+    renderClientList();
+}
+
+void DashboardPage::renderClientList() {
+    auto *lay = qobject_cast<QVBoxLayout *>(m_clientListWidget->layout());
+    if (!lay) return;
+    QLayoutItem *item;
+    while ((item = lay->takeAt(0))) {
+        if (auto *w = item->widget()) w->deleteLater();
+        delete item;
+    }
+    const auto &data = m_clientMode == 1 ? m_domainData
+                     : m_clientMode == 2 ? m_policyData
+                                         : m_clientData;
+    for (const auto &e : data) {
+        auto *row = new QWidget();
+        auto *rl = new QHBoxLayout(row);
+        rl->setContentsMargins(0, 2, 0, 2);
+        rl->addWidget(new QLabel(e.first));
+        rl->addStretch();
+        auto *val = new QLabel(formatBytes(e.second));
+        val->setStyleSheet("color: #8e8e93;");
+        rl->addWidget(val);
+        lay->addWidget(row);
+    }
+    // ponytail: name + bytes rows; no per-app icons or progress bars. Add if asked.
 }

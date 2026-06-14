@@ -4,6 +4,8 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QList>
+#include <QPair>
 
 class SpeedWidget;
 
@@ -20,6 +22,9 @@ public:
     void updateLatency(int internetMs, int routerMs = -1, int dnsMs = -1, int proxyMs = -1);
     void updateExternalIp(const QString &ip);
     void updateTotalTraffic(qint64 directBytes, qint64 proxyBytes);
+    void updateClientList(const QList<QPair<QString, qint64>> &client,
+                          const QList<QPair<QString, qint64>> &domain,
+                          const QList<QPair<QString, qint64>> &policy);
 
     SpeedWidget* speedChart() const { return m_speedChart; }
 
@@ -69,6 +74,12 @@ private:
 
     // Client list
     QWidget *m_clientListWidget = nullptr;
+    QPushButton *m_clientBtn = nullptr;
+    QPushButton *m_domainBtn = nullptr;
+    QPushButton *m_policyBtn = nullptr;
+    QList<QPair<QString, qint64>> m_clientData, m_domainData, m_policyData;
+    int m_clientMode = 0; // 0=client, 1=domain, 2=policy
+    void renderClientList();
 
     void buildUI();
     QWidget* createStatusBar();

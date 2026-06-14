@@ -48,6 +48,10 @@ namespace Stats {
     private:
         QList<TrafficLooperGroup> groups;
         long long direct_last_update = 0;
+        // Cumulative bytes since profile start (reset in SetChainGroups) for the
+        // dashboard TOTAL TRAFFIC card. ponytail: session-only, not persisted.
+        qint64 proxy_total = 0;
+        qint64 direct_total = 0;
     };
 
     extern TrafficLooper *trafficLooper;

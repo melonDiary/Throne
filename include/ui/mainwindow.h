@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QMainWindow>
+#include <QPair>
 #include <include/global/HTTPRequestHelper.hpp>
 #ifndef Q_MOC_RUN
 #include <core/server/gen/libcore.pb.h>
@@ -77,6 +78,13 @@ public:
     void refresh_status(const QString &traffic_update = "");
 
     void update_traffic_graph(int proxyDl, int proxyUp, int directDl, int directUp);
+
+    void update_total_traffic(qint64 directBytes, qint64 proxyBytes);
+
+    void UpdateDashboardConnStats(int count, int processes,
+                                  const QList<QPair<QString, qint64>> &client,
+                                  const QList<QPair<QString, qint64>> &domain,
+                                  const QList<QPair<QString, qint64>> &policy);
 
     void profile_start(int _id = -1);
 
