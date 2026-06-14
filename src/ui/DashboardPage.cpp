@@ -1,5 +1,4 @@
 #include "include/ui/DashboardPage.h"
-#include "3rdparty/qv2ray/v2/ui/widgets/speedchart/SpeedWidget.hpp"
 #include "include/global/Configs.hpp"
 #include "include/database/RoutesRepo.h"
 #include "include/database/SettingsRepo.h"
@@ -15,6 +14,45 @@
 #include <QColor>
 #include <QEvent>
 #include <QButtonGroup>
+#include <QPainter>
+#include <QPolygonF>
+#include <QPaintEvent>
+
+// Minimal traffic sparkline over the last N total-speed samples — replaces the vendored
+// SpeedWidget (whose 代理/直连 legend overlapped the plot). ponytail: ~30 lines, no legend.
+class Sparkline : public QWidget {
+public:
+    explicit Sparkline(QWidget *parent = nullptr) : QWidget(parent) { setMinimumHeight(140); }
+    void addPoint(double v) {
+        m_data.append(v);
+        while (m_data.size() > 60) m_data.removeFirst();
+        update();
+    }
+protected:
+    void paintEvent(QPaintEvent *) override {
+        if (m_data.size() < 2) return;
+        const double w = width(), h = height();
+        double mx = 1.0;
+        for (double v : m_data) mx = qMax(mx, v);
+        QPolygonF line;
+        for (int i = 0; i < m_data.size(); ++i)
+            line << QPointF(w * i / (m_data.size() - 1), h - 2 - (h - 8) * (m_data[i] / mx));
+        QPolygonF area = line;
+        area << QPointF(w, h) << QPointF(0, h);
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(0, 122, 255, 38));
+        p.drawPolygon(area);
+        QPen pen(QColor(0, 122, 255));
+        pen.setWidth(2);
+        p.setPen(pen);
+        p.setBrush(Qt::NoBrush);
+        p.drawPolyline(line);
+    }
+private:
+    QList<double> m_data;
+};
 
 // === Helper: styled card wrapper ===
 static QFrame* makeCard(QWidget *inner) {
@@ -302,9 +340,9 @@ QWidget* DashboardPage::createTrafficChartCard() {
     headerLayout->addWidget(proxyBtn);
     layout->addLayout(headerLayout);
 
-    m_speedChart = new SpeedWidget(inner);
-    m_speedChart->setMinimumHeight(140);
-    layout->addWidget(m_speedChart);
+    auto *spark = new Sparkline(inner);
+    m_spark = spark;
+    layout->addWidget(spark);
 
     return makeCard(inner);
 }
@@ -503,6 +541,7 @@ QString DashboardPage::formatBytes(qint64 bytes) {
 void DashboardPage::updateTraffic(int proxyDl, int proxyUp, int directDl, int directUp) {
     m_uploadValue->setText(formatSpeed(proxyUp));
     m_downloadValue->setText(formatSpeed(proxyDl));
+    if (m_spark) static_cast<Sparkline *>(m_spark)->addPoint(proxyDl + proxyUp + directDl + directUp);
 }
 
 void DashboardPage::updateStatus(const QString &runningProfile, bool isConnected) {

@@ -2064,14 +2064,6 @@ void MainWindow::update_traffic_graph(int proxyDl, int proxyUp, int directDl, in
     // Mirror live speeds into the Surge dashboard (Activity page).
     if (m_dashboardPage) {
         m_dashboardPage->updateTraffic(proxyDl, proxyUp, directDl, directUp);
-        if (auto *chart = m_dashboardPage->speedChart()) {
-            QMap<SpeedWidget::GraphType, long> pd;
-            pd[SpeedWidget::OUTBOUND_PROXY_UP] = proxyUp;
-            pd[SpeedWidget::OUTBOUND_PROXY_DOWN] = proxyDl;
-            pd[SpeedWidget::OUTBOUND_DIRECT_UP] = directUp;
-            pd[SpeedWidget::OUTBOUND_DIRECT_DOWN] = directDl;
-            chart->AddPointData(pd);
-        }
     }
 }
 

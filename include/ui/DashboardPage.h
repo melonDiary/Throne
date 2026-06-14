@@ -7,8 +7,6 @@
 #include <QList>
 #include <QPair>
 
-class SpeedWidget;
-
 class DashboardPage : public QWidget {
     Q_OBJECT
 
@@ -26,8 +24,6 @@ public:
     void updateClientList(const QList<QPair<QString, qint64>> &client,
                           const QList<QPair<QString, qint64>> &domain,
                           const QList<QPair<QString, qint64>> &policy);
-
-    SpeedWidget* speedChart() const { return m_speedChart; }
 
 signals:
     void navigateToLogs();
@@ -57,16 +53,14 @@ private:
     // Speed cards
     QLabel *m_uploadValue = nullptr;
     QLabel *m_downloadValue = nullptr;
-    SpeedWidget *m_uploadChart = nullptr;
-    SpeedWidget *m_downloadChart = nullptr;
 
     // Active connections
     QLabel *m_connectionsValue = nullptr;
     QLabel *m_processesValue = nullptr;
     QLabel *m_devicesValue = nullptr;
 
-    // Traffic chart
-    SpeedWidget *m_speedChart = nullptr;
+    // Traffic chart (custom sparkline; cast to Sparkline in the .cpp)
+    QWidget *m_spark = nullptr;
 
     // Total traffic
     QLabel *m_totalTrafficValue = nullptr;
