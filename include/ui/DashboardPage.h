@@ -17,6 +17,7 @@ public:
 
     void updateTraffic(int proxyDl, int proxyUp, int directDl, int directUp);
     void updateStatus(const QString &runningProfile, bool isConnected);
+    void updateNetwork(const QString &name);
     void updateSpModes(bool systemProxyOn, bool vpnOn);
     void updateConnectionCount(int count, int processes = 0, int devices = 0);
     void updateLatency(int internetMs, int routerMs = -1, int dnsMs = -1, int proxyMs = -1);

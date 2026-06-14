@@ -501,6 +501,10 @@ void DashboardPage::updateStatus(const QString &runningProfile, bool isConnected
     m_outboundValue->setText(isConnected ? "Rule-Based Proxy" : "Direct");
 }
 
+void DashboardPage::updateNetwork(const QString &name) {
+    m_networkValue->setText(name.isEmpty() ? "--" : name);
+}
+
 void DashboardPage::updateSpModes(bool systemProxyOn, bool vpnOn) {
     if (m_systemProxyDot)
         m_systemProxyDot->setStyleSheet(QString("color: %1; font-size: 10px;")

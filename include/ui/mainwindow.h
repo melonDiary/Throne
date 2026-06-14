@@ -229,6 +229,8 @@ private:
     void setupSurgeLayout();
     void refreshPolicyPage();
     void refreshRulePage();
+    void probeLatency();
+    void updateDashboardNetwork();
     SidebarWidget *m_sidebar = nullptr;
     QStackedWidget *m_stackedWidget = nullptr;
     DashboardPage *m_dashboardPage = nullptr;
@@ -239,6 +241,9 @@ private:
     SettingsPage *m_settingsPage = nullptr;
     QWidget *m_policyPage = nullptr;
     QWidget *m_rulePage = nullptr;
+    QTimer *m_latencyTimer = nullptr;
+    int m_latInternet = -1;
+    int m_latDns = -1;
     //
     // for data view
     QDateTime lastUpdated = QDateTime::currentDateTime();

@@ -78,6 +78,10 @@
 #include <QStyleHints>
 #endif
 #include <QFileDialog>
+#include <QHostInfo>
+#include <QTcpSocket>
+#include <QElapsedTimer>
+#include <QNetworkInformation>
 #include <QToolTip>
 #include <QMimeData>
 #include <random>
@@ -3532,6 +3536,13 @@ void MainWindow::setupSurgeLayout() {
                                   running != nullptr);
     m_dashboardPage->updateSpModes(Configs::dataManager->settingsRepo->spmode_system_proxy,
                                    Configs::dataManager->settingsRepo->spmode_vpn);
+
+    // Live NETWORK medium + INTERNET/DNS latency, probed asynchronously every 10s.
+    updateDashboardNetwork();
+    m_latencyTimer = new QTimer(this);
+    connect(m_latencyTimer, &QTimer::timeout, this, &MainWindow::probeLatency);
+    m_latencyTimer->start(10000);
+    probeLatency();
 }
 
 // Policy page = subscription manager. Snapshot of groups + a button into the existing
@@ -3603,4 +3614,48 @@ void MainWindow::refreshRulePage() {
         lay->addWidget(row);
     }
     lay->addStretch();
+}
+
+// NETWORK medium via Qt (Wi-Fi / Ethernet / ...). ponytail: medium, not the SSID.
+void MainWindow::updateDashboardNetwork() {
+    if (!m_dashboardPage) return;
+    QString name = "Unknown";
+    if (QNetworkInformation::loadDefaultBackend()) {
+        if (auto *ni = QNetworkInformation::instance()) {
+            switch (ni->transportMedium()) {
+                case QNetworkInformation::TransportMedium::WiFi:      name = "Wi-Fi"; break;
+                case QNetworkInformation::TransportMedium::Ethernet:  name = "Ethernet"; break;
+                case QNetworkInformation::TransportMedium::Cellular:  name = "Cellular"; break;
+                case QNetworkInformation::TransportMedium::Bluetooth: name = "Bluetooth"; break;
+                default: break;
+            }
+        }
+    }
+    m_dashboardPage->updateNetwork(name);
+}
+
+// Async latency probes — no ICMP/shelling. INTERNET = TCP-connect RTT to a public host
+// (direct), DNS = resolve timing. ponytail: ROUTER/PROXY stay placeholders (need ICMP /
+// proxy-tunneled probe — add when worth it).
+void MainWindow::probeLatency() {
+    if (!m_dashboardPage) return;
+    {
+        auto *sock = new QTcpSocket(this);
+        QElapsedTimer t; t.start();
+        connect(sock, &QTcpSocket::connected, this, [this, sock, t] {
+            m_latInternet = (int) t.elapsed();
+            m_dashboardPage->updateLatency(m_latInternet, -1, m_latDns, -1);
+            sock->abort();
+            sock->deleteLater();
+        });
+        connect(sock, &QAbstractSocket::errorOccurred, this, [sock](QAbstractSocket::SocketError) { sock->deleteLater(); });
+        sock->connectToHost("1.1.1.1", 443);
+    }
+    {
+        QElapsedTimer t; t.start();
+        QHostInfo::lookupHost("www.gstatic.com", this, [this, t](const QHostInfo &) {
+            m_latDns = (int) t.elapsed();
+            m_dashboardPage->updateLatency(m_latInternet, -1, m_latDns, -1);
+        });
+    }
 }
