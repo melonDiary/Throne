@@ -1544,6 +1544,11 @@ void MainWindow::prepare_exit()
     RegisterHiddenMenuShortcuts(true);
     RegisterHotkey(true);
     //
+    // Flush any pending Settings-page edits in case the user quit while still on that
+    // page (the navigate-away save in pageActivated never fired). Must run before
+    // on_commitDataRequest()/noSave below.
+    if (m_settingsPage) m_settingsPage->saveSetting();
+    //
     on_commitDataRequest();
     //
     Configs::dataManager->settingsRepo->noSave = true; // don't change Configs::dataManager->settingsRepo after this line
@@ -3513,6 +3518,12 @@ void MainWindow::setupSurgeLayout() {
 
     // --- Wire sidebar to stacked widget ---
     connect(m_sidebar, &SidebarWidget::pageActivated, this, [this](int index) {
+        // Persist the Settings page when navigating away from it, symmetric with the
+        // loadSettings() call on entry below. Checked before setCurrentIndex() so
+        // currentIndex() still reports the page we are leaving.
+        if (m_stackedWidget->currentIndex() == SidebarWidget::Settings && index != SidebarWidget::Settings) {
+            m_settingsPage->saveSetting();
+        }
         m_stackedWidget->setCurrentIndex(index);
         if (index == SidebarWidget::Settings) {
             m_settingsPage->loadSettings();

@@ -10,6 +10,7 @@ public:
     explicit SettingsPage(QWidget *parent = nullptr);
 
     void loadSettings();
+    void saveSetting();
 
 private:
     void buildUI();
@@ -21,6 +22,4 @@ private:
     QWidget* buildSecuritySection();
     QWidget* buildVPNSection();
     QWidget* buildHotkeySection();
-
-    void saveSetting();
 };

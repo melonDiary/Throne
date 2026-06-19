@@ -437,6 +437,11 @@ void SettingsPage::saveSetting() {
     repo->skip_cert = getBool("skip_cert");
     repo->utlsFingerprint = getStr("utlsFingerprint");
     repo->use_mozilla_certs = getBool("use_mozilla_certs");
+
+    // Persist to SQLite. The assignments above only mutate the in-memory repo; without
+    // this the user's changes are lost on restart. (Same field-then-Save() pattern as
+    // on_commitDataRequest() in mainwindow.cpp.)
+    repo->Save();
 }
 
 #undef SETTINGS_ROW
