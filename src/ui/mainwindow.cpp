@@ -82,6 +82,9 @@
 #include <QTcpSocket>
 #include <QNetworkProxy>
 #include <QElapsedTimer>
+#include <QProcess>
+#include <QFile>
+#include <QRegularExpression>
 #include <QNetworkInformation>
 #ifdef Q_OS_WIN
 #include "include/sys/windows/guihelper.h"
@@ -3645,14 +3648,68 @@ void MainWindow::updateDashboardNetwork() {
     m_dashboardPage->updateNetwork(name);
 }
 
-// Async latency probes — no ICMP/shelling. INTERNET = TCP-connect RTT to a public host
-// (direct), DNS = resolve timing, PROXY = TCP-connect RTT to the same host tunnelled through
-// the local SOCKS inbound (only while a profile is running). ponytail: ROUTER stays a
-// placeholder off Windows (needs ICMP — add when worth it).
+#if defined(Q_OS_MAC) || defined(Q_OS_LINUX)
+// Default-gateway IPv4 for the ROUTER probe. Linux reads /proc/net/route (no subprocess);
+// macOS shells `route -n get default`. Returns empty when no default route is found.
+static QString probe_unixDefaultGateway() {
+#  ifdef Q_OS_LINUX
+    QFile f("/proc/net/route");
+    if (!f.open(QIODevice::ReadOnly | QIODevice::Text)) return {};
+    for (const auto &ln : QString::fromUtf8(f.readAll()).split('\n', Qt::SkipEmptyParts)) {
+        const auto cols = ln.split('\t', Qt::SkipEmptyParts);
+        if (cols.size() < 3 || cols[1] != "00000000") continue; // default route: dest 0.0.0.0
+        bool ok = false;
+        const quint32 gw = cols[2].toUInt(&ok, 16);             // gateway, hex little-endian
+        if (ok && gw != 0)
+            return QStringLiteral("%1.%2.%3.%4").arg(gw & 0xff).arg((gw >> 8) & 0xff).arg((gw >> 16) & 0xff).arg((gw >> 24) & 0xff);
+    }
+    return {};
+#  else // Q_OS_MAC
+    QProcess p;
+    p.start(QStringLiteral("/sbin/route"), {"-n", "get", "default"});
+    if (!p.waitForFinished(500)) { p.kill(); return {}; }
+    for (const auto &ln : QString::fromUtf8(p.readAllStandardOutput()).split('\n')) {
+        const auto t = ln.trimmed();
+        if (t.startsWith(QStringLiteral("gateway:"))) return t.mid(8).trimmed();
+    }
+    return {};
+#  endif
+}
+#endif
+
+// Async latency probes — no raw ICMP. INTERNET = TCP-connect RTT to a public host (direct),
+// DNS = resolve timing, PROXY = TCP-connect RTT to the same host tunnelled through the local
+// SOCKS inbound (only while running). ROUTER = RTT to the default gateway (native ICMP on
+// Windows, a one-shot `ping` subprocess on macOS/Linux). Any probe shows "--" on failure.
 void MainWindow::probeLatency() {
     if (!m_dashboardPage) return;
 #ifdef Q_OS_WIN
     m_latRouter = Windows_PingGatewayMs(); // ~1ms on LAN; 250ms timeout only if unreachable
+#elif defined(Q_OS_MAC) || defined(Q_OS_LINUX)
+    if (const QString gw = probe_unixDefaultGateway(); gw.isEmpty()) {
+        m_latRouter = -1;
+    } else {
+        auto *ping = new QProcess(this);
+#  ifdef Q_OS_MAC
+        const QStringList pingArgs{"-c", "1", "-t", "1", gw}; // -t: total timeout (seconds)
+        const QString pingBin = QStringLiteral("/sbin/ping");
+#  else
+        const QStringList pingArgs{"-c", "1", "-W", "1", gw}; // -W: per-reply timeout (seconds)
+        const QString pingBin = QStringLiteral("ping");       // resolved via PATH
+#  endif
+        connect(ping, &QProcess::finished, this, [this, ping](int code, QProcess::ExitStatus) {
+            int ms = -1;
+            if (code == 0) {
+                static const QRegularExpression re(QStringLiteral("time[=<]([0-9.]+)"));
+                const auto m = re.match(QString::fromUtf8(ping->readAllStandardOutput()));
+                if (m.hasMatch()) ms = qRound(m.captured(1).toDouble());
+            }
+            m_latRouter = ms;
+            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, m_latProxy);
+            ping->deleteLater();
+        });
+        ping->start(pingBin, pingArgs);
+    }
 #endif
     if (!running) m_latProxy = -1; // clear stale value once the proxy stops
     m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, m_latProxy);
