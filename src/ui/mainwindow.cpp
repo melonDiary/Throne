@@ -80,6 +80,7 @@
 #include <QFileDialog>
 #include <QHostInfo>
 #include <QTcpSocket>
+#include <QNetworkProxy>
 #include <QElapsedTimer>
 #include <QNetworkInformation>
 #ifdef Q_OS_WIN
@@ -3645,20 +3646,22 @@ void MainWindow::updateDashboardNetwork() {
 }
 
 // Async latency probes — no ICMP/shelling. INTERNET = TCP-connect RTT to a public host
-// (direct), DNS = resolve timing. ponytail: ROUTER/PROXY stay placeholders (need ICMP /
-// proxy-tunneled probe — add when worth it).
+// (direct), DNS = resolve timing, PROXY = TCP-connect RTT to the same host tunnelled through
+// the local SOCKS inbound (only while a profile is running). ponytail: ROUTER stays a
+// placeholder off Windows (needs ICMP — add when worth it).
 void MainWindow::probeLatency() {
     if (!m_dashboardPage) return;
 #ifdef Q_OS_WIN
     m_latRouter = Windows_PingGatewayMs(); // ~1ms on LAN; 250ms timeout only if unreachable
 #endif
-    m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, -1);
+    if (!running) m_latProxy = -1; // clear stale value once the proxy stops
+    m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, m_latProxy);
     {
         auto *sock = new QTcpSocket(this);
         QElapsedTimer t; t.start();
         connect(sock, &QTcpSocket::connected, this, [this, sock, t] {
             m_latInternet = (int) t.elapsed();
-            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, -1);
+            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, m_latProxy);
             sock->abort();
             sock->deleteLater();
         });
@@ -3669,7 +3672,25 @@ void MainWindow::probeLatency() {
         QElapsedTimer t; t.start();
         QHostInfo::lookupHost("www.gstatic.com", this, [this, t](const QHostInfo &) {
             m_latDns = (int) t.elapsed();
-            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, -1);
+            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, m_latProxy);
         });
+    }
+    // PROXY: connect to the same public host through the local SOCKS inbound. connected fires
+    // only after the SOCKS handshake + upstream CONNECT, so this times the full tunnel path.
+    if (running) {
+        auto *repo = Configs::dataManager->settingsRepo.get();
+        auto *psock = new QTcpSocket(this);
+        QNetworkProxy sp(QNetworkProxy::Socks5Proxy, "127.0.0.1", (quint16) repo->inbound_socks_port);
+        if (repo->inbound_auth) { sp.setUser(repo->inbound_user); sp.setPassword(repo->inbound_pass); }
+        psock->setProxy(sp);
+        QElapsedTimer t; t.start();
+        connect(psock, &QTcpSocket::connected, this, [this, psock, t] {
+            m_latProxy = (int) t.elapsed();
+            m_dashboardPage->updateLatency(m_latInternet, m_latRouter, m_latDns, m_latProxy);
+            psock->abort();
+            psock->deleteLater();
+        });
+        connect(psock, &QAbstractSocket::errorOccurred, this, [psock](QAbstractSocket::SocketError) { psock->deleteLater(); });
+        psock->connectToHost("1.1.1.1", 443);
     }
 }
