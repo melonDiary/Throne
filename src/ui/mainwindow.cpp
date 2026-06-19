@@ -2252,6 +2252,51 @@ void MainWindow::on_menu_clone_triggered() {
     Subscription::groupUpdater->AsyncUpdate(sls.join("\n"));
 }
 
+// Move the selected profiles into another group: reassign each profile's gid, then fix up
+// both groups' membership lists. Reuses the same repo primitives as clone/delete.
+void MainWindow::on_menu_move_triggered() {
+    auto entIDs = get_now_selected_list();
+    if (entIDs.isEmpty()) return;
+
+    auto srcGroup = Configs::dataManager->groupsRepo->CurrentGroup();
+    if (!srcGroup) return;
+
+    // Candidate targets: every group except the one the profiles are already in.
+    QList<int> targetIds;
+    QStringList names;
+    for (int gid : Configs::dataManager->groupsRepo->GetGroupsTabOrder()) {
+        if (gid == srcGroup->id) continue;
+        if (auto g = Configs::dataManager->groupsRepo->GetGroup(gid)) {
+            targetIds << gid;
+            names << g->name;
+        }
+    }
+    if (targetIds.isEmpty()) {
+        MessageBoxWarning(software_name, tr("There is no other group to move into."));
+        return;
+    }
+
+    bool ok = false;
+    const QString chosen = QInputDialog::getItem(this, tr("Move"),
+        tr("Move %1 item(s) to group:").arg(entIDs.count()), names, 0, false, &ok);
+    if (!ok) return;
+    const int targetGid = targetIds[names.indexOf(chosen)];
+    auto targetGroup = Configs::dataManager->groupsRepo->GetGroup(targetGid);
+    if (!targetGroup) return;
+
+    auto ents = Configs::dataManager->profilesRepo->GetProfileBatch(entIDs);
+    for (const auto &ent : ents) ent->gid = targetGid;
+    Configs::dataManager->profilesRepo->SaveBatch(ents);
+
+    srcGroup->RemoveProfileBatch(entIDs);
+    Configs::dataManager->groupsRepo->Save(srcGroup);
+    targetGroup->AddProfileBatch(entIDs);
+    Configs::dataManager->groupsRepo->Save(targetGroup);
+
+    refresh_proxy_list();
+    MW_show_log(tr("Moved %1 item(s) to %2").arg(entIDs.count()).arg(targetGroup->name));
+}
+
 void  MainWindow::on_menu_delete_repeat_triggered () {
     QList<std::shared_ptr<Configs::Profile>> out;
     QList<std::shared_ptr<Configs::Profile>> out_del;

@@ -723,6 +723,7 @@ QTabBar::tab:selected {
     <addaction name="separator"/>
     <addaction name="menu_select_all"/>
     <addaction name="menu_clone"/>
+    <addaction name="menu_move"/>
     <addaction name="menu_reset_traffic"/>
     <addaction name="menu_delete"/>
     <addaction name="menu_share_item"/>
@@ -830,38 +831,12 @@ QTabBar::tab:selected {
     <string>Add profile from clipboard</string>
    </property>
   </action>
-  <action name="menu_profile_debug_info">
-   <property name="text">
-    <string>Debug Info</string>
-   </property>
-  </action>
   <action name="menu_qr">
    <property name="text">
     <string>QR Code and link</string>
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Q</string>
-   </property>
-  </action>
-  <action name="menu_copy_link">
-   <property name="text">
-    <string>Copy Link</string>
-   </property>
-  </action>
-  <action name="menu_tcp_ping">
-   <property name="text">
-    <string notr="true">Tcp Ping</string>
-   </property>
-   <property name="shortcut">
-    <string notr="true">Ctrl+Shift+T</string>
-   </property>
-  </action>
-  <action name="menu_url_test">
-   <property name="text">
-    <string notr="true">Url Test</string>
-   </property>
-   <property name="shortcut">
-    <string notr="true">Ctrl+Shift+U</string>
    </property>
   </action>
   <action name="menu_clear_test_result">
@@ -966,14 +941,6 @@ QTabBar::tab:selected {
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Shift+R</string>
-   </property>
-  </action>
-  <action name="menu_full_test">
-   <property name="text">
-    <string>Full Test</string>
-   </property>
-   <property name="shortcut">
-    <string notr="true">Ctrl+Shift+F</string>
    </property>
   </action>
   <action name="menu_hotkey_settings">
@@ -1142,11 +1109,6 @@ QTabBar::tab:selected {
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::TextHeuristicRole</enum>
-   </property>
-  </action>
-  <action name="menu_open_routing_manager">
-   <property name="text">
-    <string>Open Manager</string>
    </property>
   </action>
   <action name="actionSpeedtest_Current">
